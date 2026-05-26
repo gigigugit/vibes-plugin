@@ -2,6 +2,9 @@
 	"folders": [
 		{
 			"path": "."
+		},
+		{
+			"path": "../debug_mode_rebuild"
 		}
 	],
 	"settings": {}

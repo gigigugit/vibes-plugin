@@ -423,9 +423,13 @@ EMR_DASHBOARD_WELCOME_SELECTORS = [
 ]
 CDP_DEBUG_VERBOSE = True
 CDP_POLL_INTERVAL_SEC = 1.0
+CDP_STABLE_POLL_INTERVAL_SEC = 6.0
+CDP_OVERLAY_STABLE_POLL_INTERVAL_SEC = 20.0
+CDP_STABLE_POLLS_BEFORE_BACKOFF = 2
 CDP_RETRY_DETECTION_SEC = 6.0
 CDP_EMR_HOSTS = ("emr.forhims.com",)
 CDP_REFRESH_NOURL_SEC = 10.0
+JS_OVERLAY_PROBE_INTERVAL_SEC = 15.0
 
 CDP_HEADER_SELECTORS = [
     "div.css-1rynq56.r-cqee49.r-1kfrs79",
@@ -830,6 +834,125 @@ OVERLAY_JS = r"""
         }
         #emr-assist-overlay * {
             box-sizing: border-box;
+        }
+        html.emr-assist-middle-hero-compact body > :not(#emr-assist-overlay) [class*="r-150rngu"][class*="r-eqz5dr"][class*="r-rnv2vh"] [class*="rounded-3xl"][class*="drop-shadow"] {
+            padding: var(--emr-middle-hero-pad-y, 20px) var(--emr-middle-hero-pad-x, 24px) !important;
+        }
+        html.emr-assist-middle-hero-compact body > :not(#emr-assist-overlay) [class*="r-150rngu"][class*="r-eqz5dr"][class*="r-rnv2vh"] [style*="font-size: 25px"] {
+            font-size: var(--emr-middle-title-size, 20px) !important;
+            line-height: 1.2 !important;
+            margin-right: var(--emr-middle-title-gap, 14px) !important;
+        }
+        html.emr-assist-middle-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:not(:has([data-testid="proposedTreatmentPlan"])) {
+            padding-top: var(--emr-middle-section-pad-y, 14px) !important;
+            padding-bottom: var(--emr-middle-section-pad-y, 14px) !important;
+        }
+        html.emr-assist-middle-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:not(:has([data-testid="proposedTreatmentPlan"])) .mb-4 {
+            margin-bottom: var(--emr-middle-mb-4, 10px) !important;
+        }
+        html.emr-assist-middle-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:not(:has([data-testid="proposedTreatmentPlan"])) .mb-3 {
+            margin-bottom: var(--emr-middle-mb-3, 8px) !important;
+        }
+        html.emr-assist-middle-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:not(:has([data-testid="proposedTreatmentPlan"])) .mb-2 {
+            margin-bottom: var(--emr-middle-mb-2, 6px) !important;
+        }
+        html.emr-assist-middle-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:not(:has([data-testid="proposedTreatmentPlan"])) .mt-4 {
+            margin-top: var(--emr-middle-mt-4, 10px) !important;
+        }
+        html.emr-assist-middle-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:not(:has([data-testid="proposedTreatmentPlan"])) .my-4 {
+            margin-top: var(--emr-middle-my-4, 10px) !important;
+            margin-bottom: var(--emr-middle-my-4, 10px) !important;
+        }
+        html.emr-assist-middle-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:not(:has([data-testid="proposedTreatmentPlan"])) .gap-y-4 {
+            row-gap: var(--emr-middle-gap-y-4, 8px) !important;
+        }
+        html.emr-assist-middle-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:not(:has([data-testid="proposedTreatmentPlan"])) .p-4 {
+            padding: var(--emr-middle-card-pad-y, 10px) var(--emr-middle-card-pad-x, 12px) !important;
+        }
+        html.emr-assist-middle-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:not(:has([data-testid="proposedTreatmentPlan"])) .px-3 {
+            padding-left: var(--emr-middle-px-3, 10px) !important;
+            padding-right: var(--emr-middle-px-3, 10px) !important;
+        }
+        html.emr-assist-middle-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:not(:has([data-testid="proposedTreatmentPlan"])) .py-4,
+        html.emr-assist-middle-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:not(:has([data-testid="proposedTreatmentPlan"])) .flex.flex-row.space-between.py-4 {
+            padding-top: var(--emr-middle-row-pad-y, 10px) !important;
+            padding-bottom: var(--emr-middle-row-pad-y, 10px) !important;
+        }
+        html.emr-assist-middle-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:not(:has([data-testid="proposedTreatmentPlan"])) [style*="margin-bottom: 8px"] {
+            margin-bottom: var(--emr-middle-answer-mb, 4px) !important;
+        }
+        html.emr-assist-middle-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:not(:has([data-testid="proposedTreatmentPlan"])) [style*="padding-right: 8px; padding-left: 8px"] {
+            padding-top: var(--emr-middle-pill-pad-y, 4px) !important;
+            padding-bottom: var(--emr-middle-pill-pad-y, 4px) !important;
+        }
+        html.emr-assist-treatment-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:has([data-testid="proposedTreatmentPlan"]) {
+            padding-top: var(--emr-treatment-section-pad-y, 10px) !important;
+            padding-bottom: var(--emr-treatment-section-pad-y, 10px) !important;
+        }
+        html.emr-assist-treatment-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:has([data-testid="proposedTreatmentPlan"]) .mb-4 {
+            margin-bottom: var(--emr-treatment-mb-4, 8px) !important;
+        }
+        html.emr-assist-treatment-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:has([data-testid="proposedTreatmentPlan"]) .mb-3 {
+            margin-bottom: var(--emr-treatment-mb-3, 6px) !important;
+        }
+        html.emr-assist-treatment-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:has([data-testid="proposedTreatmentPlan"]) .mb-2 {
+            margin-bottom: var(--emr-treatment-mb-2, 4px) !important;
+        }
+        html.emr-assist-treatment-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:has([data-testid="proposedTreatmentPlan"]) .mt-3 {
+            margin-top: var(--emr-treatment-mt-3, 6px) !important;
+        }
+        html.emr-assist-treatment-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:has([data-testid="proposedTreatmentPlan"]) .mb-1 {
+            margin-bottom: var(--emr-treatment-mb-1, 3px) !important;
+        }
+        html.emr-assist-treatment-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:has([data-testid="proposedTreatmentPlan"]) .my-4 {
+            margin-top: var(--emr-treatment-my-4, 6px) !important;
+            margin-bottom: var(--emr-treatment-my-4, 6px) !important;
+        }
+        html.emr-assist-treatment-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:has([data-testid="proposedTreatmentPlan"]) .gap-y-4 {
+            row-gap: var(--emr-treatment-gap-y-4, 6px) !important;
+        }
+        html.emr-assist-treatment-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:has([data-testid="proposedTreatmentPlan"]) .p-4 {
+            padding: var(--emr-treatment-card-pad-y, 8px) var(--emr-treatment-card-pad-x, 10px) !important;
+        }
+        html.emr-assist-treatment-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:has([data-testid="proposedTreatmentPlan"]) .py-4,
+        html.emr-assist-treatment-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:has([data-testid="proposedTreatmentPlan"]) .flex.flex-row.space-between.py-4 {
+            padding-top: var(--emr-treatment-row-pad-y, 8px) !important;
+            padding-bottom: var(--emr-treatment-row-pad-y, 8px) !important;
+        }
+        html.emr-assist-treatment-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:has([data-testid="proposedTreatmentPlan"]) [style*="margin-bottom: 8px"] {
+            margin-bottom: var(--emr-treatment-answer-mb, 3px) !important;
+        }
+        html.emr-assist-treatment-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:has([data-testid="proposedTreatmentPlan"]) [style*="padding-right: 8px; padding-left: 8px"] {
+            padding-top: var(--emr-treatment-pill-pad-y, 3px) !important;
+            padding-bottom: var(--emr-treatment-pill-pad-y, 3px) !important;
+        }
+        html.emr-assist-treatment-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:has([data-testid="proposedTreatmentPlan"]) [class*="text-\[21px\]"],
+        html.emr-assist-treatment-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:has([data-testid="proposedTreatmentPlan"]) [data-testid="medication-title"] {
+            font-size: var(--emr-treatment-title-size, 18px) !important;
+            line-height: 1.15 !important;
+        }
+        html.emr-assist-treatment-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:has([data-testid="proposedTreatmentPlan"]) [data-testid="referPatientButton"],
+        html.emr-assist-treatment-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:has([data-testid="proposedTreatmentPlan"]) [data-testid="changeOfferingButton"],
+        html.emr-assist-treatment-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:has([data-testid="proposedTreatmentPlan"]) [data-testid="prescribeButton"] {
+            min-height: var(--emr-treatment-action-height, 32px) !important;
+            padding: var(--emr-treatment-action-pad-y, 5px) var(--emr-treatment-action-pad-x, 10px) !important;
+        }
+        html.emr-assist-treatment-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:has([data-testid="proposedTreatmentPlan"]) [data-testid="referPatientButton"] [dir="auto"],
+        html.emr-assist-treatment-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:has([data-testid="proposedTreatmentPlan"]) [data-testid="changeOfferingButton"] [dir="auto"],
+        html.emr-assist-treatment-compact body > :not(#emr-assist-overlay) div.bg-white.py-6:has([data-testid="proposedTreatmentPlan"]) [data-testid="prescribeButton"] [dir="auto"] {
+            font-size: var(--emr-treatment-action-text-size, 13px) !important;
+            line-height: 1.1 !important;
+        }
+        html.emr-assist-photo-collapse body > :not(#emr-assist-overlay) div[data-testid="photos"] [data-emr-photo-card="1"] {
+            cursor: pointer;
+        }
+        html.emr-assist-photo-collapse body > :not(#emr-assist-overlay) div[data-testid="photos"] [data-emr-photo-card="1"]:not([data-emr-photo-expanded="1"]) {
+            min-height: 1.2em !important;
+            max-height: 1.2em !important;
+            overflow: hidden !important;
+        }
+        html.emr-assist-photo-collapse body > :not(#emr-assist-overlay) div[data-testid="photos"] [data-emr-photo-card="1"]:not([data-emr-photo-expanded="1"]) [data-emr-photo-visual="1"] {
+            display: none !important;
         }
         .emr-bar {
             display: flex;
@@ -1253,6 +1376,7 @@ OVERLAY_JS = r"""
         .emr-invisit-btn.emr-btn-active,
         .emr-keepawake-btn.emr-btn-active,
         .emr-dark-btn.emr-btn-active,
+        .emr-spacing-btn.emr-btn-active,
         .emr-debug-geometry-btn.emr-btn-active,
         .emr-text-mirror-btn.emr-btn-active,
         .emr-review-btn.emr-btn-active {
@@ -1260,6 +1384,130 @@ OVERLAY_JS = r"""
             color: #002233;
             font-weight: 700;
             border-color: #3bd3ff;
+        }
+        .emr-spacing-popover {
+            position: fixed;
+            z-index: 3;
+            min-width: 280px;
+            max-width: min(320px, calc(100vw - 16px));
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            padding: 10px 12px 12px;
+            background: rgba(7, 20, 39, 0.97);
+            border: 1px solid rgba(59, 211, 255, 0.24);
+            border-radius: 10px;
+            box-shadow: 0 16px 30px rgba(0, 0, 0, 0.34);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .emr-spacing-popover.emr-spacing-popover-open {
+            display: flex;
+        }
+        .emr-spacing-popover-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .emr-spacing-popover-title {
+            color: #93c0ff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+        }
+        .emr-spacing-popover-note {
+            color: #7f93a4;
+            font-size: 10px;
+            line-height: 1.35;
+        }
+        .emr-spacing-close-btn {
+            background: transparent;
+            color: #9fc2e0;
+            border: 1px solid rgba(59, 211, 255, 0.18);
+            border-radius: 6px;
+            min-width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+        .emr-spacing-close-btn:hover {
+            background: rgba(59, 211, 255, 0.12);
+            border-color: rgba(59, 211, 255, 0.4);
+        }
+        .emr-spacing-toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 10px;
+            border: 1px solid rgba(59, 211, 255, 0.14);
+            border-radius: 8px;
+            background: rgba(15, 34, 51, 0.58);
+        }
+        .emr-spacing-checkbox-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #ddeefb;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .emr-spacing-checkbox-wrap input {
+            accent-color: #3bd3ff;
+        }
+        .emr-spacing-slider-row {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .emr-spacing-group-title {
+            color: #93c0ff;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+        .emr-spacing-slider-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .emr-spacing-slider-label {
+            color: #cfe7ff;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+        .emr-spacing-slider-value {
+            color: #7f93a4;
+            font-size: 10px;
+            font-family: Consolas, monospace;
+        }
+        .emr-spacing-slider {
+            width: 100%;
+            accent-color: #3bd3ff;
+            cursor: pointer;
+        }
+        .emr-spacing-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding-top: 2px;
+        }
+        .emr-spacing-btn-subtle {
+            background: rgba(15, 34, 51, 0.82);
+            color: #cfe7ff;
+            border: 1px solid rgba(59, 211, 255, 0.16);
+            border-radius: 6px;
+            padding: 5px 9px;
+            cursor: pointer;
+            font-size: 10px;
+        }
+        .emr-spacing-btn-subtle:hover {
+            background: rgba(26, 58, 82, 0.92);
+            border-color: rgba(59, 211, 255, 0.4);
         }
         .emr-invisit-btn {
             padding: 4px 10px;
@@ -2472,6 +2720,90 @@ OVERLAY_JS = r"""
             gap: 8px;
             min-height: 0;
         }
+        .emr-selector-template-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .emr-selector-template-token-status {
+            font-size: 10px;
+            color: #9fc7eb;
+            line-height: 1.4;
+        }
+        .emr-selector-template-token-status strong {
+            color: #dff2ff;
+            font-weight: 700;
+        }
+        .emr-selector-template-var-summary {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 140px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+        .emr-selector-template-var-item {
+            border: 1px solid rgba(59, 211, 255, 0.12);
+            border-radius: 6px;
+            background: rgba(15, 34, 51, 0.52);
+            padding: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .emr-selector-template-var-item:hover {
+            border-color: rgba(59, 211, 255, 0.42);
+            background: rgba(15, 34, 51, 0.72);
+        }
+        .emr-selector-template-var-item.emr-selector-active {
+            border-color: #3bd3ff;
+            background: rgba(59, 211, 255, 0.12);
+        }
+        .emr-selector-template-var-main {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+        }
+        .emr-selector-template-var-name {
+            color: #dff2ff;
+            font-size: 11px;
+            font-weight: 700;
+            word-break: break-word;
+        }
+        .emr-selector-template-var-meta {
+            color: #93abc0;
+            font-size: 9px;
+            word-break: break-word;
+        }
+        .emr-selector-template-var-pill {
+            flex: 0 0 auto;
+            border-radius: 999px;
+            padding: 3px 8px;
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .emr-selector-template-var-pill.defined {
+            background: rgba(46, 204, 113, 0.16);
+            color: #bff0cf;
+            border: 1px solid rgba(46, 204, 113, 0.28);
+        }
+        .emr-selector-template-var-pill.context {
+            background: rgba(59, 211, 255, 0.14);
+            color: #bcecff;
+            border: 1px solid rgba(59, 211, 255, 0.28);
+        }
+        .emr-selector-template-var-pill.undefined {
+            background: rgba(241, 196, 15, 0.16);
+            color: #ffe8a3;
+            border: 1px solid rgba(241, 196, 15, 0.28);
+        }
         .emr-selector-template-body {
             min-height: 300px;
         }
@@ -2526,6 +2858,7 @@ OVERLAY_JS = r"""
 
         <div class="emr-section">
             <button class="emr-btn emr-dark-btn" id="emr-dark-mode-btn" title="Toggle page dark mode while JS overlay is active">Dark</button>
+            <button class="emr-btn emr-spacing-btn" id="emr-spacing-btn" title="Adjust middle-panel spacing">Spacing</button>
         </div>
 
            <!-- Inline status message. -->
@@ -2587,6 +2920,71 @@ OVERLAY_JS = r"""
                 </div>
                 <div class="emr-review-content" id="emr-review-notes-content"></div>
             </div>
+        </div>
+    </div>
+
+    <div class="emr-spacing-popover" id="emr-spacing-popover" aria-hidden="true">
+        <div class="emr-spacing-popover-header">
+            <div>
+                <div class="emr-spacing-popover-title">Middle Panel Spacing</div>
+                    <div class="emr-spacing-popover-note">General spacing stays separate from the visit header card and treatment-plan block compression.</div>
+            </div>
+            <button class="emr-spacing-close-btn" id="emr-spacing-close-btn" type="button" title="Close spacing controls">X</button>
+        </div>
+            <div class="emr-spacing-group-title">General</div>
+        <div class="emr-spacing-toggle-row">
+                <label class="emr-spacing-checkbox-wrap" for="emr-spacing-general-enabled">
+                    <input id="emr-spacing-general-enabled" type="checkbox">
+                    <span>Enable compact layout</span>
+            </label>
+                <span class="emr-spacing-slider-value" id="emr-spacing-general-enabled-label">Off</span>
+        </div>
+        <div class="emr-spacing-slider-row">
+            <div class="emr-spacing-slider-head">
+                <span class="emr-spacing-slider-label">Section padding</span>
+                <span class="emr-spacing-slider-value" id="emr-spacing-section-value">55</span>
+            </div>
+            <input class="emr-spacing-slider" id="emr-spacing-section-slider" type="range" min="0" max="100" step="1" value="55">
+        </div>
+        <div class="emr-spacing-slider-row">
+            <div class="emr-spacing-slider-head">
+                <span class="emr-spacing-slider-label">Row spacing</span>
+                <span class="emr-spacing-slider-value" id="emr-spacing-row-value">55</span>
+            </div>
+            <input class="emr-spacing-slider" id="emr-spacing-row-slider" type="range" min="0" max="100" step="1" value="55">
+        </div>
+        <div class="emr-spacing-group-title">Visit Header Card</div>
+        <div class="emr-spacing-toggle-row">
+            <label class="emr-spacing-checkbox-wrap" for="emr-spacing-header-enabled">
+                <input id="emr-spacing-header-enabled" type="checkbox">
+                <span>Shrink visit header block</span>
+            </label>
+            <span class="emr-spacing-slider-value" id="emr-spacing-header-enabled-label">Off</span>
+        </div>
+        <div class="emr-spacing-slider-row">
+            <div class="emr-spacing-slider-head">
+                <span class="emr-spacing-slider-label">Header shrink</span>
+                <span class="emr-spacing-slider-value" id="emr-spacing-header-value">80</span>
+            </div>
+            <input class="emr-spacing-slider" id="emr-spacing-header-slider" type="range" min="0" max="100" step="1" value="80">
+        </div>
+        <div class="emr-spacing-group-title">Treatment Plan Blocks</div>
+        <div class="emr-spacing-toggle-row">
+            <label class="emr-spacing-checkbox-wrap" for="emr-spacing-treatment-enabled">
+                <input id="emr-spacing-treatment-enabled" type="checkbox">
+                <span>Shrink treatment plan areas</span>
+            </label>
+            <span class="emr-spacing-slider-value" id="emr-spacing-treatment-enabled-label">Off</span>
+        </div>
+        <div class="emr-spacing-slider-row">
+            <div class="emr-spacing-slider-head">
+                <span class="emr-spacing-slider-label">Treatment shrink</span>
+                <span class="emr-spacing-slider-value" id="emr-spacing-treatment-value">82</span>
+            </div>
+            <input class="emr-spacing-slider" id="emr-spacing-treatment-slider" type="range" min="0" max="100" step="1" value="82">
+        </div>
+        <div class="emr-spacing-actions">
+            <button class="emr-spacing-btn-subtle" id="emr-spacing-reset-btn" type="button">Reset</button>
         </div>
     </div>
 
@@ -2662,6 +3060,14 @@ OVERLAY_JS = r"""
                         <input class="emr-selector-text-input" id="emr-selector-template-name" type="text" placeholder="Template name" />
                         <label class="emr-selector-field-label" for="emr-selector-template-body">Template body</label>
                         <textarea class="emr-selector-textarea emr-selector-template-body" id="emr-selector-template-body" placeholder="Template body"></textarea>
+                        <div class="emr-selector-template-toolbar">
+                            <div class="emr-selector-template-token-status" id="emr-selector-template-token-status">Select a <strong>{placeholder}</strong> in the body to inspect it.</div>
+                            <div class="emr-selector-header-actions">
+                                <button class="emr-selector-action-btn" id="emr-selector-template-refresh-vars-btn" type="button" title="Refresh placeholder analysis">Refresh vars</button>
+                                <button class="emr-selector-action-btn" id="emr-selector-template-add-var-btn" type="button" title="Create a variable from the selected placeholder and start page picking">Add Variable &amp; Pick</button>
+                            </div>
+                        </div>
+                        <div class="emr-selector-template-var-summary" id="emr-selector-template-var-summary"></div>
                         <div class="emr-selector-help" id="emr-selector-template-help">Edits are written directly to the current visit type JSON/text template files.</div>
                     </div>
                 </div>
@@ -2740,6 +3146,7 @@ OVERLAY_JS = r"""
         if (e.target && typeof e.target.closest === 'function' && e.target.closest('#emr-selector-panel')) return;
         if (e.target && typeof e.target.closest === 'function' && e.target.closest('#emr-text-selection-panel')) return;
         if (e.target && typeof e.target.closest === 'function' && e.target.closest('#emr-review-panel')) return;
+        if (e.target && typeof e.target.closest === 'function' && e.target.closest('#emr-spacing-popover')) return;
         e.preventDefault();
     });
 
@@ -2789,6 +3196,24 @@ OVERLAY_JS = r"""
     let dashboardPayrollVisible = false;
     let dashboardPayrollPanelOpen = false;
     const darkModeBtn = document.getElementById('emr-dark-mode-btn');
+    const spacingBtn = document.getElementById('emr-spacing-btn');
+    const spacingPopover = document.getElementById('emr-spacing-popover');
+    const spacingCloseBtn = document.getElementById('emr-spacing-close-btn');
+    const spacingGeneralEnabledInput = document.getElementById('emr-spacing-general-enabled');
+    const spacingGeneralEnabledLabel = document.getElementById('emr-spacing-general-enabled-label');
+    const spacingSectionSlider = document.getElementById('emr-spacing-section-slider');
+    const spacingSectionValue = document.getElementById('emr-spacing-section-value');
+    const spacingRowSlider = document.getElementById('emr-spacing-row-slider');
+    const spacingRowValue = document.getElementById('emr-spacing-row-value');
+    const spacingHeaderEnabledInput = document.getElementById('emr-spacing-header-enabled');
+    const spacingHeaderEnabledLabel = document.getElementById('emr-spacing-header-enabled-label');
+    const spacingHeaderSlider = document.getElementById('emr-spacing-header-slider');
+    const spacingHeaderValue = document.getElementById('emr-spacing-header-value');
+    const spacingTreatmentEnabledInput = document.getElementById('emr-spacing-treatment-enabled');
+    const spacingTreatmentEnabledLabel = document.getElementById('emr-spacing-treatment-enabled-label');
+    const spacingTreatmentSlider = document.getElementById('emr-spacing-treatment-slider');
+    const spacingTreatmentValue = document.getElementById('emr-spacing-treatment-value');
+    const spacingResetBtn = document.getElementById('emr-spacing-reset-btn');
     const debugGeometryBtn = document.getElementById('emr-debug-geometry-btn');
     const debugGeometryLayer = document.getElementById('emr-debug-layer');
     const textMirrorBtn = document.getElementById('emr-text-mirror-btn');
@@ -2807,10 +3232,474 @@ OVERLAY_JS = r"""
     const reviewMiddleContent = document.getElementById('emr-review-middle-content');
     const reviewNotesContent = document.getElementById('emr-review-notes-content');
     const varsMenuToggle = document.getElementById('emr-vars-menu-toggle');
+    const SPACING_STORAGE_KEY = '__emr_middle_spacing_settings_v1';
+    const DEFAULT_SPACING_SETTINGS = {
+        generalEnabled: false,
+        sectionDensity: 55,
+        rowDensity: 55,
+        headerEnabled: false,
+        headerDensity: 80,
+        treatmentEnabled: false,
+        treatmentDensity: 82,
+    };
+    const spacingGeneralVarNames = [
+        '--emr-middle-section-pad-y',
+        '--emr-middle-mb-4',
+        '--emr-middle-mb-3',
+        '--emr-middle-mb-2',
+        '--emr-middle-mt-4',
+        '--emr-middle-my-4',
+        '--emr-middle-gap-y-4',
+        '--emr-middle-card-pad-y',
+        '--emr-middle-card-pad-x',
+        '--emr-middle-px-3',
+        '--emr-middle-row-pad-y',
+        '--emr-middle-answer-mb',
+        '--emr-middle-pill-pad-y',
+    ];
+    const spacingHeaderVarNames = [
+        '--emr-middle-hero-pad-y',
+        '--emr-middle-hero-pad-x',
+        '--emr-middle-title-size',
+        '--emr-middle-title-gap',
+    ];
+    const spacingTreatmentVarNames = [
+        '--emr-treatment-section-pad-y',
+        '--emr-treatment-mb-4',
+        '--emr-treatment-mb-3',
+        '--emr-treatment-mb-2',
+        '--emr-treatment-mt-3',
+        '--emr-treatment-mb-1',
+        '--emr-treatment-my-4',
+        '--emr-treatment-gap-y-4',
+        '--emr-treatment-card-pad-y',
+        '--emr-treatment-card-pad-x',
+        '--emr-treatment-row-pad-y',
+        '--emr-treatment-answer-mb',
+        '--emr-treatment-pill-pad-y',
+        '--emr-treatment-title-size',
+        '--emr-treatment-action-height',
+        '--emr-treatment-action-pad-y',
+        '--emr-treatment-action-pad-x',
+        '--emr-treatment-action-text-size',
+    ];
+    let spacingPopoverOpen = false;
+    let spacingSettings = { ...DEFAULT_SPACING_SETTINGS };
+
+    function spacingClamp(value) {
+        const numeric = Number(value);
+        if (!Number.isFinite(numeric)) return 0;
+        return Math.max(0, Math.min(100, Math.round(numeric)));
+    }
+
+    function spacingLoadPreference() {
+        try {
+            const raw = localStorage.getItem(SPACING_STORAGE_KEY);
+            if (!raw) return { ...DEFAULT_SPACING_SETTINGS };
+            const parsed = JSON.parse(raw);
+            const legacyEnabled = !!parsed.enabled;
+            return {
+                generalEnabled: 'generalEnabled' in parsed ? !!parsed.generalEnabled : legacyEnabled,
+                sectionDensity: spacingClamp(parsed.sectionDensity ?? DEFAULT_SPACING_SETTINGS.sectionDensity),
+                rowDensity: spacingClamp(parsed.rowDensity ?? DEFAULT_SPACING_SETTINGS.rowDensity),
+                headerEnabled: !!parsed.headerEnabled,
+                headerDensity: spacingClamp(parsed.headerDensity ?? DEFAULT_SPACING_SETTINGS.headerDensity),
+                treatmentEnabled: !!parsed.treatmentEnabled,
+                treatmentDensity: spacingClamp(parsed.treatmentDensity ?? DEFAULT_SPACING_SETTINGS.treatmentDensity),
+            };
+        } catch (e) {
+            return { ...DEFAULT_SPACING_SETTINGS };
+        }
+    }
+
+    function spacingPersistPreference() {
+        try {
+            localStorage.setItem(SPACING_STORAGE_KEY, JSON.stringify(spacingSettings));
+        } catch (e) {}
+    }
+
+    function spacingFormatValue(value) {
+        return `${spacingClamp(value)}`;
+    }
+
+    function spacingComputeGeneralVars(settings) {
+        const section = spacingClamp(settings.sectionDensity);
+        const row = spacingClamp(settings.rowDensity);
+        const sectionPadY = Math.round(24 - (section * 0.12));
+        const mb4 = Math.round(16 - (section * 0.08));
+        const mb3 = Math.round(12 - (section * 0.06));
+        const mb2 = Math.round(8 - (section * 0.04));
+        const mt4 = Math.round(16 - (section * 0.06));
+        const my4 = Math.round(16 - (section * 0.08));
+        const gapY4 = Math.round(16 - (row * 0.08));
+        const cardPadY = Math.round(14 - (section * 0.06));
+        const cardPadX = Math.round(16 - (section * 0.06));
+        const px3 = Math.round(12 - (section * 0.04));
+        const rowPadY = Math.round(16 - (row * 0.08));
+        const answerMb = Math.round(8 - (row * 0.04));
+        const pillPadY = Math.round(6 - (row * 0.03));
+        return {
+            '--emr-middle-section-pad-y': `${Math.max(12, sectionPadY)}px`,
+            '--emr-middle-mb-4': `${Math.max(8, mb4)}px`,
+            '--emr-middle-mb-3': `${Math.max(6, mb3)}px`,
+            '--emr-middle-mb-2': `${Math.max(4, mb2)}px`,
+            '--emr-middle-mt-4': `${Math.max(8, mt4)}px`,
+            '--emr-middle-my-4': `${Math.max(8, my4)}px`,
+            '--emr-middle-gap-y-4': `${Math.max(6, gapY4)}px`,
+            '--emr-middle-card-pad-y': `${Math.max(8, cardPadY)}px`,
+            '--emr-middle-card-pad-x': `${Math.max(10, cardPadX)}px`,
+            '--emr-middle-px-3': `${Math.max(8, px3)}px`,
+            '--emr-middle-row-pad-y': `${Math.max(8, rowPadY)}px`,
+            '--emr-middle-answer-mb': `${Math.max(3, answerMb)}px`,
+            '--emr-middle-pill-pad-y': `${Math.max(3, pillPadY)}px`,
+        };
+    }
+
+    function spacingComputeHeaderVars(settings) {
+        const header = spacingClamp(settings.headerDensity);
+        const heroPadY = Math.round(30 - (header * 0.2));
+        const heroPadX = Math.round(34 - (header * 0.2));
+        const titleSize = Math.round((25 - (header * 0.085)) * 10) / 10;
+        const titleGap = Math.round(24 - (header * 0.14));
+        return {
+            '--emr-middle-hero-pad-y': `${Math.max(8, heroPadY)}px`,
+            '--emr-middle-hero-pad-x': `${Math.max(10, heroPadX)}px`,
+            '--emr-middle-title-size': `${Math.max(15, titleSize)}px`,
+            '--emr-middle-title-gap': `${Math.max(6, titleGap)}px`,
+        };
+    }
+
+    function spacingComputeTreatmentVars(settings) {
+        const treatment = spacingClamp(settings.treatmentDensity);
+        const sectionPadY = Math.round(18 - (treatment * 0.12));
+        const mb4 = Math.round(14 - (treatment * 0.09));
+        const mb3 = Math.round(10 - (treatment * 0.07));
+        const mb2 = Math.round(8 - (treatment * 0.06));
+        const mt3 = Math.round(12 - (treatment * 0.08));
+        const mb1 = Math.round(6 - (treatment * 0.04));
+        const my4 = Math.round(12 - (treatment * 0.09));
+        const gapY4 = Math.round(14 - (treatment * 0.1));
+        const cardPadY = Math.round(12 - (treatment * 0.08));
+        const cardPadX = Math.round(14 - (treatment * 0.07));
+        const rowPadY = Math.round(12 - (treatment * 0.08));
+        const answerMb = Math.round(7 - (treatment * 0.05));
+        const pillPadY = Math.round(5 - (treatment * 0.035));
+        const titleSize = Math.round((21 - (treatment * 0.05)) * 10) / 10;
+        const actionHeight = Math.round(38 - (treatment * 0.08));
+        const actionPadY = Math.round(8 - (treatment * 0.04));
+        const actionPadX = Math.round(12 - (treatment * 0.04));
+        const actionTextSize = Math.round((14 - (treatment * 0.015)) * 10) / 10;
+        return {
+            '--emr-treatment-section-pad-y': `${Math.max(4, sectionPadY)}px`,
+            '--emr-treatment-mb-4': `${Math.max(4, mb4)}px`,
+            '--emr-treatment-mb-3': `${Math.max(3, mb3)}px`,
+            '--emr-treatment-mb-2': `${Math.max(2, mb2)}px`,
+            '--emr-treatment-mt-3': `${Math.max(3, mt3)}px`,
+            '--emr-treatment-mb-1': `${Math.max(2, mb1)}px`,
+            '--emr-treatment-my-4': `${Math.max(4, my4)}px`,
+            '--emr-treatment-gap-y-4': `${Math.max(3, gapY4)}px`,
+            '--emr-treatment-card-pad-y': `${Math.max(4, cardPadY)}px`,
+            '--emr-treatment-card-pad-x': `${Math.max(6, cardPadX)}px`,
+            '--emr-treatment-row-pad-y': `${Math.max(4, rowPadY)}px`,
+            '--emr-treatment-answer-mb': `${Math.max(2, answerMb)}px`,
+            '--emr-treatment-pill-pad-y': `${Math.max(2, pillPadY)}px`,
+            '--emr-treatment-title-size': `${Math.max(15, titleSize)}px`,
+            '--emr-treatment-action-height': `${Math.max(26, actionHeight)}px`,
+            '--emr-treatment-action-pad-y': `${Math.max(2, actionPadY)}px`,
+            '--emr-treatment-action-pad-x': `${Math.max(6, actionPadX)}px`,
+            '--emr-treatment-action-text-size': `${Math.max(11, actionTextSize)}px`,
+        };
+    }
+
+    function spacingClearVars(varNames) {
+        for (const name of varNames) {
+            document.documentElement.style.removeProperty(name);
+        }
+    }
+
+    function spacingAnyEnabled(settings) {
+        return !!(settings.generalEnabled || settings.headerEnabled || settings.treatmentEnabled);
+    }
+
+    function spacingSyncControls() {
+        if (spacingGeneralEnabledInput) spacingGeneralEnabledInput.checked = !!spacingSettings.generalEnabled;
+        if (spacingGeneralEnabledLabel) spacingGeneralEnabledLabel.textContent = spacingSettings.generalEnabled ? 'On' : 'Off';
+        if (spacingSectionSlider) spacingSectionSlider.value = String(spacingClamp(spacingSettings.sectionDensity));
+        if (spacingSectionValue) spacingSectionValue.textContent = spacingFormatValue(spacingSettings.sectionDensity);
+        if (spacingRowSlider) spacingRowSlider.value = String(spacingClamp(spacingSettings.rowDensity));
+        if (spacingRowValue) spacingRowValue.textContent = spacingFormatValue(spacingSettings.rowDensity);
+        if (spacingHeaderEnabledInput) spacingHeaderEnabledInput.checked = !!spacingSettings.headerEnabled;
+        if (spacingHeaderEnabledLabel) spacingHeaderEnabledLabel.textContent = spacingSettings.headerEnabled ? 'On' : 'Off';
+        if (spacingHeaderSlider) spacingHeaderSlider.value = String(spacingClamp(spacingSettings.headerDensity));
+        if (spacingHeaderValue) spacingHeaderValue.textContent = spacingFormatValue(spacingSettings.headerDensity);
+        if (spacingTreatmentEnabledInput) spacingTreatmentEnabledInput.checked = !!spacingSettings.treatmentEnabled;
+        if (spacingTreatmentEnabledLabel) spacingTreatmentEnabledLabel.textContent = spacingSettings.treatmentEnabled ? 'On' : 'Off';
+        if (spacingTreatmentSlider) spacingTreatmentSlider.value = String(spacingClamp(spacingSettings.treatmentDensity));
+        if (spacingTreatmentValue) spacingTreatmentValue.textContent = spacingFormatValue(spacingSettings.treatmentDensity);
+        if (spacingBtn) {
+            const anyEnabled = spacingAnyEnabled(spacingSettings);
+            spacingBtn.classList.toggle('emr-btn-active', anyEnabled);
+            spacingBtn.setAttribute('aria-pressed', anyEnabled ? 'true' : 'false');
+        }
+    }
+
+    function spacingApplySettings(nextSettings, persist = true) {
+        spacingSettings = {
+            generalEnabled: !!nextSettings.generalEnabled,
+            sectionDensity: spacingClamp(nextSettings.sectionDensity),
+            rowDensity: spacingClamp(nextSettings.rowDensity),
+            headerEnabled: !!nextSettings.headerEnabled,
+            headerDensity: spacingClamp(nextSettings.headerDensity),
+            treatmentEnabled: !!nextSettings.treatmentEnabled,
+            treatmentDensity: spacingClamp(nextSettings.treatmentDensity),
+        };
+        spacingSyncControls();
+        if (!spacingSettings.generalEnabled) {
+            document.documentElement.classList.remove('emr-assist-middle-compact');
+            spacingClearVars(spacingGeneralVarNames);
+        } else {
+            const generalVars = spacingComputeGeneralVars(spacingSettings);
+            document.documentElement.classList.add('emr-assist-middle-compact');
+            for (const [name, value] of Object.entries(generalVars)) {
+                document.documentElement.style.setProperty(name, value);
+            }
+        }
+        if (!spacingSettings.headerEnabled) {
+            document.documentElement.classList.remove('emr-assist-middle-hero-compact');
+            spacingClearVars(spacingHeaderVarNames);
+        } else {
+            const headerVars = spacingComputeHeaderVars(spacingSettings);
+            document.documentElement.classList.add('emr-assist-middle-hero-compact');
+            for (const [name, value] of Object.entries(headerVars)) {
+                document.documentElement.style.setProperty(name, value);
+            }
+        }
+        if (!spacingSettings.treatmentEnabled) {
+            document.documentElement.classList.remove('emr-assist-treatment-compact');
+            spacingClearVars(spacingTreatmentVarNames);
+        } else {
+            const treatmentVars = spacingComputeTreatmentVars(spacingSettings);
+            document.documentElement.classList.add('emr-assist-treatment-compact');
+            for (const [name, value] of Object.entries(treatmentVars)) {
+                document.documentElement.style.setProperty(name, value);
+            }
+        }
+        if (persist) spacingPersistPreference();
+    }
+
+    function positionSpacingPopover() {
+        if (!spacingPopover || !spacingBtn) return;
+        const btnRect = spacingBtn.getBoundingClientRect();
+        const panelWidth = spacingPopover.offsetWidth || 296;
+        const viewportWidth = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
+        const left = Math.min(Math.max(8, btnRect.right - panelWidth), Math.max(8, viewportWidth - panelWidth - 8));
+        const top = Math.max(40, Math.round(btnRect.bottom + 8));
+        spacingPopover.style.left = `${left}px`;
+        spacingPopover.style.top = `${top}px`;
+    }
+
+    function closeSpacingPopover() {
+        if (!spacingPopover) return;
+        spacingPopoverOpen = false;
+        spacingPopover.classList.remove('emr-spacing-popover-open');
+        spacingPopover.setAttribute('aria-hidden', 'true');
+    }
+
+    function openSpacingPopover() {
+        if (!spacingPopover) return;
+        spacingPopoverOpen = true;
+        spacingPopover.classList.add('emr-spacing-popover-open');
+        spacingPopover.setAttribute('aria-hidden', 'false');
+        positionSpacingPopover();
+    }
+
+    function toggleSpacingPopover() {
+        if (spacingPopoverOpen) {
+            closeSpacingPopover();
+        } else {
+            openSpacingPopover();
+        }
+    }
+
     if (varsMenuToggle) {
         varsMenuToggle.addEventListener('click', () => {
             showVarsInMenu = !showVarsInMenu;
             varsMenuToggle.classList.toggle('emr-toggle-on', showVarsInMenu);
+        });
+    }
+    if (spacingBtn) {
+        spacingBtn.addEventListener('click', () => {
+            toggleSpacingPopover();
+        });
+    }
+    if (spacingCloseBtn) {
+        spacingCloseBtn.addEventListener('click', () => {
+            closeSpacingPopover();
+        });
+    }
+    if (spacingGeneralEnabledInput) {
+        spacingGeneralEnabledInput.addEventListener('change', () => {
+            spacingApplySettings({ ...spacingSettings, generalEnabled: !!spacingGeneralEnabledInput.checked });
+        });
+    }
+    if (spacingSectionSlider) {
+        spacingSectionSlider.addEventListener('input', () => {
+            spacingApplySettings({ ...spacingSettings, sectionDensity: spacingSectionSlider.value });
+        });
+    }
+    if (spacingRowSlider) {
+        spacingRowSlider.addEventListener('input', () => {
+            spacingApplySettings({ ...spacingSettings, rowDensity: spacingRowSlider.value });
+        });
+    }
+    if (spacingHeaderEnabledInput) {
+        spacingHeaderEnabledInput.addEventListener('change', () => {
+            spacingApplySettings({ ...spacingSettings, headerEnabled: !!spacingHeaderEnabledInput.checked });
+        });
+    }
+    if (spacingHeaderSlider) {
+        spacingHeaderSlider.addEventListener('input', () => {
+            spacingApplySettings({ ...spacingSettings, headerDensity: spacingHeaderSlider.value });
+        });
+    }
+    if (spacingTreatmentEnabledInput) {
+        spacingTreatmentEnabledInput.addEventListener('change', () => {
+            spacingApplySettings({ ...spacingSettings, treatmentEnabled: !!spacingTreatmentEnabledInput.checked });
+        });
+    }
+    if (spacingTreatmentSlider) {
+        spacingTreatmentSlider.addEventListener('input', () => {
+            spacingApplySettings({ ...spacingSettings, treatmentDensity: spacingTreatmentSlider.value });
+        });
+    }
+    if (spacingResetBtn) {
+        spacingResetBtn.addEventListener('click', () => {
+            spacingApplySettings({ ...DEFAULT_SPACING_SETTINGS });
+        });
+    }
+    window.addEventListener('resize', () => {
+        if (spacingPopoverOpen) {
+            positionSpacingPopover();
+        }
+    });
+    document.addEventListener('mousedown', (event) => {
+        if (!spacingPopoverOpen) return;
+        const target = event.target;
+        if (!target || typeof target.closest !== 'function') return;
+        if (target.closest('#emr-spacing-popover')) return;
+        if (target.closest('#emr-spacing-btn')) return;
+        closeSpacingPopover();
+    }, true);
+
+    const PHOTO_COLLAPSE_SECTION_SELECTOR = 'div[data-testid="photos"]';
+    const PHOTO_COLLAPSE_CARD_SELECTOR = '[data-emr-photo-card="1"]';
+    const PHOTO_COLLAPSE_VISUAL_SELECTOR = '[data-emr-photo-visual="1"]';
+    let photoCollapseObserver = null;
+
+    function photoCollapseSetExpanded(card, expanded) {
+        if (!card) return;
+        card.setAttribute('data-emr-photo-expanded', expanded ? '1' : '0');
+        card.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    }
+
+    function photoCollapseDecorateImage(img) {
+        if (!img || typeof img.closest !== 'function') return;
+        const section = img.closest(PHOTO_COLLAPSE_SECTION_SELECTOR);
+        if (!section) return;
+        const card = img.closest('[data-testid]');
+        if (!card) return;
+        const cardTestId = (card.getAttribute('data-testid') || '').trim();
+        if (!cardTestId || cardTestId === 'photos') return;
+        let visual = img.parentElement;
+        while (visual && visual.parentElement && visual.parentElement !== card) {
+            visual = visual.parentElement;
+        }
+        if (!visual || visual === card) return;
+        card.setAttribute('data-emr-photo-card', '1');
+        visual.setAttribute('data-emr-photo-visual', '1');
+        if (!card.hasAttribute('data-emr-photo-expanded')) {
+            photoCollapseSetExpanded(card, false);
+        }
+    }
+
+    function photoCollapseDecorateAll() {
+        document.documentElement.classList.add('emr-assist-photo-collapse');
+        const images = document.querySelectorAll(`${PHOTO_COLLAPSE_SECTION_SELECTOR} img`);
+        images.forEach((img) => photoCollapseDecorateImage(img));
+    }
+
+    function photoCollapseHandleClick(event) {
+        const target = event.target;
+        if (!target || typeof target.closest !== 'function') return;
+        if (target.closest('#emr-assist-overlay')) return;
+        const section = target.closest(PHOTO_COLLAPSE_SECTION_SELECTOR);
+        if (!section) return;
+        const card = target.closest(PHOTO_COLLAPSE_CARD_SELECTOR);
+        if (!card || !section.contains(card)) return;
+        const expanded = card.getAttribute('data-emr-photo-expanded') === '1';
+        const clickedVisual = !!target.closest(PHOTO_COLLAPSE_VISUAL_SELECTOR);
+        if (!expanded) {
+            event.preventDefault();
+            event.stopPropagation();
+            event.stopImmediatePropagation();
+            photoCollapseSetExpanded(card, true);
+            return;
+        }
+        if (!clickedVisual) {
+            event.preventDefault();
+            event.stopPropagation();
+            event.stopImmediatePropagation();
+            photoCollapseSetExpanded(card, false);
+        }
+    }
+
+    function photoCollapseInit() {
+        photoCollapseDecorateAll();
+        document.addEventListener('click', photoCollapseHandleClick, true);
+        if (document.body && typeof MutationObserver === 'function') {
+            photoCollapseObserver = new MutationObserver((mutations) => {
+                const touchesPhotos = mutations.some((mutation) => {
+                    const target = mutation.target;
+                    if (target && target.nodeType === 1) {
+                        if (target.matches?.(PHOTO_COLLAPSE_SECTION_SELECTOR)) return true;
+                        if (target.closest?.(PHOTO_COLLAPSE_SECTION_SELECTOR)) return true;
+                    }
+                    return Array.from(mutation.addedNodes || []).some((node) => {
+                        if (!node || node.nodeType !== 1) return false;
+                        if (node.matches?.(PHOTO_COLLAPSE_SECTION_SELECTOR)) return true;
+                        if (node.closest?.(PHOTO_COLLAPSE_SECTION_SELECTOR)) return true;
+                        return !!node.querySelector?.(`${PHOTO_COLLAPSE_SECTION_SELECTOR} img`);
+                    });
+                });
+                if (touchesPhotos) {
+                    photoCollapseDecorateAll();
+                }
+            });
+            photoCollapseObserver.observe(document.body, {
+                subtree: true,
+                childList: true,
+                attributes: true,
+                attributeFilter: ['src', 'class', 'style', 'hidden'],
+            });
+        }
+    }
+
+    function photoCollapseTeardown() {
+        document.removeEventListener('click', photoCollapseHandleClick, true);
+        if (photoCollapseObserver) {
+            try {
+                photoCollapseObserver.disconnect();
+            } catch (e) {}
+            photoCollapseObserver = null;
+        }
+        document.documentElement.classList.remove('emr-assist-photo-collapse');
+        document.querySelectorAll(PHOTO_COLLAPSE_CARD_SELECTOR).forEach((card) => {
+            card.removeAttribute('data-emr-photo-card');
+            card.removeAttribute('data-emr-photo-expanded');
+            card.removeAttribute('aria-expanded');
+        });
+        document.querySelectorAll(PHOTO_COLLAPSE_VISUAL_SELECTOR).forEach((visual) => {
+            visual.removeAttribute('data-emr-photo-visual');
         });
     }
 
@@ -4806,6 +5695,14 @@ OVERLAY_JS = r"""
     }
 
     window.__emrOverlayCleanup = function() {
+        closeSpacingPopover();
+        document.documentElement.classList.remove('emr-assist-middle-compact');
+        document.documentElement.classList.remove('emr-assist-middle-hero-compact');
+        document.documentElement.classList.remove('emr-assist-treatment-compact');
+        photoCollapseTeardown();
+        spacingClearVars(spacingGeneralVarNames);
+        spacingClearVars(spacingHeaderVarNames);
+        spacingClearVars(spacingTreatmentVarNames);
         debugGeometryTeardown();
         textMirrorTeardown();
         textMirrorClearSelection(true);
@@ -4813,6 +5710,8 @@ OVERLAY_JS = r"""
         debugGeometryClearWatchers();
     };
 
+    spacingApplySettings(spacingLoadPreference(), false);
+    photoCollapseInit();
     debugGeometryApplyEnabledState(debugGeometryLoadPreference());
     textMirrorApplyEnabledState(textMirrorLoadPreference());
     reviewPanelSetMinimized(false);
@@ -4951,6 +5850,7 @@ OVERLAY_JS = r"""
 
     function setMinimized(minimized) {
         if (minimized) {
+            closeSpacingPopover();
             if (typeof closeTemplateMenu === 'function') {
                 closeTemplateMenu();
             }
@@ -5091,8 +5991,12 @@ OVERLAY_JS = r"""
     const selectorTemplatePathHint = document.getElementById('emr-selector-template-path-hint');
     const selectorTemplateNameInput = document.getElementById('emr-selector-template-name');
     const selectorTemplateBodyInput = document.getElementById('emr-selector-template-body');
+    const selectorTemplateTokenStatus = document.getElementById('emr-selector-template-token-status');
+    const selectorTemplateVarSummary = document.getElementById('emr-selector-template-var-summary');
     const selectorTemplateHelp = document.getElementById('emr-selector-template-help');
     const selectorTemplateNewBtn = document.getElementById('emr-selector-template-new-btn');
+    const selectorTemplateRefreshVarsBtn = document.getElementById('emr-selector-template-refresh-vars-btn');
+    const selectorTemplateAddVarBtn = document.getElementById('emr-selector-template-add-var-btn');
     const selectorTemplateSaveBtn = document.getElementById('emr-selector-template-save-btn');
     const selectorTemplateDeleteBtn = document.getElementById('emr-selector-template-delete-btn');
     const selectorResizeHandle = document.getElementById('emr-selector-resize-handle');
@@ -5122,12 +6026,19 @@ OVERLAY_JS = r"""
     let selectorActiveView = 'variables';
     let selectorActiveTemplateName = '';
     let selectorPendingTemplateName = '';
+    let selectorTemplateVarState = {
+        tokens: [],
+        selected_name: '',
+        selected_start: -1,
+        selected_end: -1,
+    };
     let selectorWorkbenchState = {
         visit_type: '',
         window_state: null,
         template_records: [],
         template_config_file: '',
         template_file: '',
+        known_template_vars: [],
     };
 
     function selectorDebug(event, payload = {}) {
@@ -5397,6 +6308,293 @@ OVERLAY_JS = r"""
 
     function selectorGetSpecByVarId(varId) {
         return selectorSpecs.find((spec) => spec.var_id === varId) || null;
+    }
+
+    function selectorGetKnownTemplateVars() {
+        const known = new Set();
+        const fromWorkbench = Array.isArray(selectorWorkbenchState.known_template_vars)
+            ? selectorWorkbenchState.known_template_vars
+            : [];
+        for (const item of fromWorkbench) {
+            const name = String(item || '').trim();
+            if (name) {
+                known.add(name);
+            }
+        }
+        for (const spec of selectorSpecs) {
+            const varId = String(spec && spec.var_id || '').trim();
+            if (varId) {
+                known.add(varId);
+            }
+        }
+        return known;
+    }
+
+    function selectorExtractTemplateTokens(text) {
+        const matches = [];
+        const source = String(text || '');
+        const pattern = /\{([A-Za-z_][A-Za-z0-9_]*)\}/g;
+        let match;
+        while ((match = pattern.exec(source)) !== null) {
+            matches.push({
+                name: match[1],
+                token: match[0],
+                start: match.index,
+                end: match.index + match[0].length,
+            });
+        }
+        return matches;
+    }
+
+    function selectorFindTemplateTokenAt(text, index) {
+        const source = String(text || '');
+        const offset = Number.isFinite(index) ? Math.max(0, index) : 0;
+        const tokens = selectorExtractTemplateTokens(source);
+        return tokens.find((token) => offset >= token.start && offset <= token.end) || null;
+    }
+
+    function selectorGetSelectedTemplateToken() {
+        if (!selectorTemplateBodyInput) return null;
+        const body = String(selectorTemplateBodyInput.value || '');
+        const start = Number(selectorTemplateBodyInput.selectionStart || 0);
+        const end = Number(selectorTemplateBodyInput.selectionEnd || start);
+        if (end > start) {
+            const raw = body.slice(start, end);
+            const exact = raw.match(/^\{([A-Za-z_][A-Za-z0-9_]*)\}$/);
+            if (exact) {
+                return {
+                    name: exact[1],
+                    token: exact[0],
+                    start,
+                    end,
+                };
+            }
+        }
+        return selectorFindTemplateTokenAt(body, start);
+    }
+
+    function selectorSelectTemplateToken(token) {
+        if (!selectorTemplateBodyInput || !token) return;
+        selectorTemplateBodyInput.focus();
+        selectorTemplateBodyInput.setSelectionRange(token.start, token.end);
+        selectorTemplateVarState.selected_name = token.name;
+        selectorTemplateVarState.selected_start = token.start;
+        selectorTemplateVarState.selected_end = token.end;
+        selectorRefreshTemplateVariableSummary();
+    }
+
+    function selectorTemplateVarDescriptor(name) {
+        const spec = selectorGetSpecByVarId(name);
+        if (spec) {
+            return {
+                status: 'defined',
+                badge: spec.is_custom ? 'custom variable' : 'selector variable',
+                meta: spec.is_custom
+                    ? `${spec.group}.${spec.key} | custom selector variable`
+                    : `${spec.group}.${spec.key} | built-in selector variable`,
+                spec,
+            };
+        }
+        if (selectorGetKnownTemplateVars().has(name)) {
+            return {
+                status: 'context',
+                badge: 'template context',
+                meta: 'Provided by the current template context or derived formatter values',
+                spec: null,
+            };
+        }
+        return {
+            status: 'undefined',
+            badge: 'undefined',
+            meta: 'No selector variable or template-context value exists yet',
+            spec: null,
+        };
+    }
+
+    function selectorRefreshTemplateVariableSummary() {
+        if (!selectorTemplateBodyInput || !selectorTemplateVarSummary || !selectorTemplateTokenStatus || !selectorTemplateAddVarBtn) {
+            return;
+        }
+
+        const body = String(selectorTemplateBodyInput.value || '');
+        const tokens = selectorExtractTemplateTokens(body);
+        selectorTemplateVarState.tokens = tokens;
+
+        const selectedToken = selectorGetSelectedTemplateToken();
+        if (selectedToken) {
+            selectorTemplateVarState.selected_name = selectedToken.name;
+            selectorTemplateVarState.selected_start = selectedToken.start;
+            selectorTemplateVarState.selected_end = selectedToken.end;
+        } else if (!tokens.some((token) => token.name === selectorTemplateVarState.selected_name)) {
+            selectorTemplateVarState.selected_name = '';
+            selectorTemplateVarState.selected_start = -1;
+            selectorTemplateVarState.selected_end = -1;
+        }
+
+        selectorTemplateVarSummary.innerHTML = '';
+        const grouped = new Map();
+        for (const token of tokens) {
+            if (!grouped.has(token.name)) {
+                grouped.set(token.name, { token, count: 0 });
+            }
+            grouped.get(token.name).count += 1;
+        }
+
+        if (!grouped.size) {
+            const empty = document.createElement('div');
+            empty.className = 'emr-selector-empty';
+            empty.textContent = 'No {variable_name} placeholders detected in this template.';
+            selectorTemplateVarSummary.appendChild(empty);
+            selectorTemplateTokenStatus.innerHTML = 'Select a <strong>{placeholder}</strong> in the body to inspect it.';
+            selectorTemplateAddVarBtn.disabled = true;
+            selectorTemplateAddVarBtn.textContent = 'Add Variable & Pick';
+            return;
+        }
+
+        for (const [name, entry] of grouped.entries()) {
+            const descriptor = selectorTemplateVarDescriptor(name);
+            const item = document.createElement('div');
+            item.className = 'emr-selector-template-var-item';
+            if (name === selectorTemplateVarState.selected_name) {
+                item.classList.add('emr-selector-active');
+            }
+
+            const main = document.createElement('div');
+            main.className = 'emr-selector-template-var-main';
+
+            const nameEl = document.createElement('div');
+            nameEl.className = 'emr-selector-template-var-name';
+            nameEl.textContent = `{${name}}`;
+
+            const metaEl = document.createElement('div');
+            metaEl.className = 'emr-selector-template-var-meta';
+            metaEl.textContent = `${descriptor.meta} | ${entry.count} occurrence${entry.count === 1 ? '' : 's'}`;
+
+            const pill = document.createElement('span');
+            pill.className = `emr-selector-template-var-pill ${descriptor.status}`;
+            pill.textContent = descriptor.badge;
+
+            main.appendChild(nameEl);
+            main.appendChild(metaEl);
+            item.appendChild(main);
+            item.appendChild(pill);
+            item.addEventListener('click', () => selectorSelectTemplateToken(entry.token));
+            selectorTemplateVarSummary.appendChild(item);
+        }
+
+        const activeName = selectorTemplateVarState.selected_name;
+        if (!activeName) {
+            selectorTemplateTokenStatus.innerHTML = `Detected <strong>${grouped.size}</strong> placeholder${grouped.size === 1 ? '' : 's'}. Click one to focus it.`;
+            selectorTemplateAddVarBtn.disabled = true;
+            selectorTemplateAddVarBtn.textContent = 'Add Variable & Pick';
+            return;
+        }
+
+        const activeDescriptor = selectorTemplateVarDescriptor(activeName);
+        selectorTemplateTokenStatus.innerHTML = `Selected <strong>{${activeName}}</strong> — ${activeDescriptor.badge}.`;
+        if (activeDescriptor.spec) {
+            selectorTemplateAddVarBtn.disabled = false;
+            selectorTemplateAddVarBtn.textContent = 'Pick Existing Variable';
+        } else if (activeDescriptor.status === 'context') {
+            selectorTemplateAddVarBtn.disabled = true;
+            selectorTemplateAddVarBtn.textContent = 'Provided by Context';
+        } else {
+            selectorTemplateAddVarBtn.disabled = false;
+            selectorTemplateAddVarBtn.textContent = 'Add Variable & Pick';
+        }
+    }
+
+    function selectorBuildCustomVariableFromPlaceholder(name) {
+        const rawName = String(name || '').trim();
+        if (!rawName) return null;
+        const fallbackId = selectorSlugify(rawName) || 'custom_variable';
+        const varId = /^[A-Za-z_][A-Za-z0-9_]*$/.test(rawName) ? rawName : fallbackId;
+        const label = rawName
+            .replace(/[_-]+/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim()
+            .replace(/\b\w/g, (part) => part.toUpperCase()) || 'New Custom Variable';
+        return {
+            var_id: varId,
+            label,
+            group: `custom_${selectorSlugify(selectorWorkbenchState.visit_type || 'unknown') || 'unknown'}`,
+            key: varId,
+            keywords: [],
+            anchors: [],
+            parser_rules: [],
+            configured_selectors: [],
+            playwright_ranked_selectors: [],
+            is_custom: true,
+            source: 'custom',
+        };
+    }
+
+    function selectorAddTemplatePlaceholderVariableAndPick() {
+        const activeName = String(selectorTemplateVarState.selected_name || '').trim();
+        if (!activeName) {
+            window.__emrSetStatus('Select a {placeholder} in the template body first');
+            return;
+        }
+
+        const descriptor = selectorTemplateVarDescriptor(activeName);
+        if (descriptor.spec) {
+            selectorSetActiveView('variables');
+            selectorSetPanelMinimized(false);
+            selectorStartPickMode(descriptor.spec);
+            return;
+        }
+        if (descriptor.status === 'context') {
+            window.__emrSetStatus(`{${activeName}} is already provided by template context`);
+            return;
+        }
+
+        const draftSpec = selectorBuildCustomVariableFromPlaceholder(activeName);
+        if (!draftSpec) {
+            window.__emrSetStatus('Selected placeholder is not a valid variable name');
+            return;
+        }
+
+        selectorPendingSelectVarId = draftSpec.var_id;
+        selectorActiveVarId = draftSpec.var_id;
+        const optimisticSpec = selectorUpsertLocalCustomSpec(draftSpec);
+        renderSelectorVariableList();
+        selectorSetActiveView('variables');
+        selectorSetPanelMinimized(false);
+        renderSelectorResults(
+            optimisticSpec,
+            [],
+            `Created ${draftSpec.var_id}. Saving it now so you can pick an element from the page.`
+        );
+        window.__emrSetStatus(`Creating ${draftSpec.var_id}...`);
+        selectorCallWorkbench({
+            action: 'save_custom_variable',
+            visit_type: selectorWorkbenchState.visit_type,
+            variable: {
+                var_id: draftSpec.var_id,
+                label: draftSpec.label,
+                keywords: [],
+                anchors: [],
+                parser_rules: [],
+            },
+        }).then((result) => {
+            if (result && result.ok === false) {
+                throw new Error(result.error || 'Custom variable error');
+            }
+            const nextSpec = result && result.spec
+                ? selectorUpsertLocalSpec(result.spec)
+                : selectorGetSpecByVarId(draftSpec.var_id);
+            renderSelectorVariableList();
+            selectorRefreshTemplateVariableSummary();
+            if (nextSpec) {
+                selectorStartPickMode(nextSpec);
+            }
+        }).catch((err) => {
+            console.error('template add variable error:', err);
+            selectorRemoveLocalCustomSpec(draftSpec.var_id);
+            renderSelectorVariableList();
+            selectorRefreshTemplateVariableSummary();
+            window.__emrSetStatus('Template variable error');
+        });
     }
 
     function selectorCallWorkbench(payload) {
@@ -5931,6 +7129,7 @@ OVERLAY_JS = r"""
             : 'Current visit type template file';
         selectorTemplateDeleteBtn.disabled = !selectorActiveTemplateName;
         selectorRenderTemplateList();
+        selectorRefreshTemplateVariableSummary();
     }
 
     function selectorResetTemplateEditor() {
@@ -5941,6 +7140,7 @@ OVERLAY_JS = r"""
         selectorTemplateEditorTitle.textContent = 'New Template';
         selectorTemplateDeleteBtn.disabled = true;
         selectorRenderTemplateList();
+        selectorRefreshTemplateVariableSummary();
     }
 
     function selectorCreateCustomVariable() {
@@ -6941,6 +8141,18 @@ OVERLAY_JS = r"""
             selectorTemplateNameInput.focus();
         });
     }
+    if (selectorTemplateBodyInput) {
+        selectorTemplateBodyInput.addEventListener('input', selectorRefreshTemplateVariableSummary);
+        selectorTemplateBodyInput.addEventListener('click', selectorRefreshTemplateVariableSummary);
+        selectorTemplateBodyInput.addEventListener('keyup', selectorRefreshTemplateVariableSummary);
+        selectorTemplateBodyInput.addEventListener('select', selectorRefreshTemplateVariableSummary);
+    }
+    if (selectorTemplateRefreshVarsBtn) {
+        selectorTemplateRefreshVarsBtn.addEventListener('click', selectorRefreshTemplateVariableSummary);
+    }
+    if (selectorTemplateAddVarBtn) {
+        selectorTemplateAddVarBtn.addEventListener('click', selectorAddTemplatePlaceholderVariableAndPick);
+    }
     if (selectorTemplateSaveBtn) {
         selectorTemplateSaveBtn.addEventListener('click', () => {
             const nextName = String(selectorTemplateNameInput.value || '').trim();
@@ -7136,6 +8348,7 @@ OVERLAY_JS = r"""
         }
 
         renderSelectorVariableList();
+        selectorRefreshTemplateVariableSummary();
         if (!selectorSpecs.length) {
             selectorResultsTitle.textContent = 'Selector Trials';
             selectorRenderEmpty('No selector specs configured for this visit type.');
@@ -7170,6 +8383,7 @@ OVERLAY_JS = r"""
             template_records: [],
             template_config_file: '',
             template_file: '',
+            known_template_vars: [],
         }, nextState || {});
 
         const visitChanged = selectorWorkbenchState.visit_type !== priorVisitType;
@@ -7197,6 +8411,7 @@ OVERLAY_JS = r"""
         selectorRenderTemplateList();
         selectorSelectTemplate(selectorPendingTemplateName || selectorActiveTemplateName || '');
         selectorPendingTemplateName = '';
+        selectorRefreshTemplateVariableSummary();
     };
 
     window.__emrToggleSelectorPanel = function() {
@@ -7397,7 +8612,10 @@ OVERLAY_JS = r"""
     }
 
     function overlayRunDashboardPayroll(forceRefresh = false) {
-        if (!forceRefresh && dashboardPayrollPanelOpen) {
+            const shouldForceRefresh = forceRefresh === true;
+            const panelActuallyOpen = dashboardPayrollPanel ? !dashboardPayrollPanel.hidden : dashboardPayrollPanelOpen;
+            const panelIsOpen = dashboardPayrollPanelOpen && panelActuallyOpen;
+            if (!shouldForceRefresh && panelIsOpen) {
             setDashboardPayrollPanelOpen(false);
             window.__emrSetStatus('');
             return;
@@ -7407,7 +8625,7 @@ OVERLAY_JS = r"""
             return;
         }
         setDashboardPayrollPanelOpen(true);
-        window.__emrSetStatus(forceRefresh ? 'Regrabbing payroll snapshot...' : 'Calculating payroll...');
+            window.__emrSetStatus(shouldForceRefresh ? 'Regrabbing payroll snapshot...' : 'Calculating payroll...');
         Promise.resolve(window.__emr_run_dashboard_payroll())
             .catch((e) => {
                 setDashboardPayrollPanelOpen(false);
@@ -8038,6 +9256,11 @@ OVERLAY_JS = r"""
                 return;
             }
             closeTemplateMenu();
+            return;
+        }
+        if (e.key === 'Escape' && spacingPopoverOpen) {
+            e.preventDefault();
+            closeSpacingPopover();
             return;
         }
         // Ctrl+Shift+D â†’ open/close template context menu at mouse position
@@ -9008,6 +10231,19 @@ def _resolve_effective_template_visit_type() -> str:
     return "Hair Loss"
 
 
+def _get_text_control_value(control_name: str) -> str:
+    try:
+        control = getattr(frame, control_name, None)
+        if control is None:
+            return ""
+        value = control.GetValue()
+        if value is None:
+            return ""
+        return str(value).strip()
+    except Exception:
+        return ""
+
+
 def _get_active_medication_for_visit(visit_type: str) -> str:
     try:
         if visit_type == "Hair Loss" and hasattr(frame, "hair_med_text"):
@@ -9027,6 +10263,251 @@ def _get_active_medication_for_visit(visit_type: str) -> str:
     return medication_value[0]
 
 
+def _build_template_context(visit_type: Optional[str] = None) -> Dict[str, str]:
+    current_tab = _canonicalize_template_visit_label(visit_type) or _resolve_effective_template_visit_type()
+    template_vars: Dict[str, str] = {}
+
+    for var_name, value in grabbed_vars.items():
+        template_vars[var_name] = value
+
+    template_vars["diagnoses"] = diagnoses[0]
+    template_vars["visit_diagnosis"] = _get_diagnosis_for_visit(current_tab)
+    template_vars["pmh"] = build_pmh_text()
+    template_vars["medication"] = _get_active_medication_for_visit(current_tab)
+
+    hair_medication = _get_text_control_value("hair_med_text")
+    hair_response = _get_text_control_value("hair_hvar_text")
+    hair_symptoms = _get_text_control_value("hair_hsx_text")
+    template_vars["hair_medication"] = hair_medication
+    template_vars["hair_response"] = hair_response
+    template_vars["hair_symptoms"] = hair_symptoms
+    template_vars["hvar"] = hair_response
+    template_vars["hsx"] = hair_symptoms
+
+    hair_exam_findings = []
+    try:
+        if frame.hair_exam_front_hairline.GetValue():
+            hair_exam_findings.append("front hairline")
+        if frame.hair_exam_top_crown.GetValue():
+            hair_exam_findings.append("top/crown")
+        if frame.hair_exam_widening_part.GetValue():
+            hair_exam_findings.append("widening of the part")
+        if frame.hair_exam_diffuse_thinning.GetValue():
+            hair_exam_findings.append("diffuse thinning")
+        if frame.hair_exam_confluent.GetValue():
+            hair_exam_findings.append("confluent from the front hairline to the crown")
+        if frame.hair_exam_near_front.GetValue():
+            hair_exam_findings.append("near the front with sparing of the hairline")
+    except Exception:
+        hair_exam_findings = []
+    if hair_exam_findings:
+        exam_text = ", ".join(hair_exam_findings)
+        template_vars["objective_section"] = f"O: Images reviewed showing hair loss at {exam_text}\n\n"
+    else:
+        template_vars["objective_section"] = ""
+
+    sexual_health_medication = _get_text_control_value("sexual_health_med_text")
+    sexual_health_effectiveness = _get_text_control_value("sexual_health_effectiveness_text")
+    sexual_health_bp_raw = _get_text_control_value("sexual_health_bp_text")
+    template_vars["sexual_health_medication"] = sexual_health_medication
+    template_vars["sexual_health_med"] = sexual_health_medication
+    template_vars["sexual_health_effectiveness"] = sexual_health_effectiveness
+    template_vars["sexual_health_blood_pressure"] = sexual_health_bp_raw or "not recorded"
+    template_vars["sexual_health_bp"] = sexual_health_bp_raw
+    template_vars["bp"] = sexual_health_bp_raw or "not recorded"
+
+    sh_response = ""
+    try:
+        if hasattr(frame, "sexual_health_response_choice"):
+            sh_response = frame.sexual_health_response_choice.GetStringSelection().strip()
+    except Exception:
+        sh_response = ""
+    template_vars["response_text"] = sh_response if sh_response else "a satisfactory response"
+
+    sh_plan = ""
+    try:
+        if hasattr(frame, "sexual_health_plan_choice"):
+            sh_plan = frame.sexual_health_plan_choice.GetStringSelection().strip()
+    except Exception:
+        sh_plan = ""
+    template_vars["action_text"] = sh_plan if sh_plan else "Continue present treatment"
+
+    template_vars["sexual_health_age"] = _get_text_control_value("sexual_health_age_text")
+    template_vars["age"] = template_vars["sexual_health_age"]
+    template_vars["sexual_health_visit_type"] = _get_text_control_value("sexual_health_visit_type_text") or "sexual health"
+    template_vars["visit_type"] = template_vars["sexual_health_visit_type"]
+    template_vars["sexual_health_rapidity_of_onset"] = _get_text_control_value("sexual_health_onset_text")
+    template_vars["rapidity_of_onset"] = template_vars["sexual_health_rapidity_of_onset"]
+    template_vars["sexual_health_frequency"] = _get_text_control_value("sexual_health_frequency_text")
+    template_vars["frequency"] = template_vars["sexual_health_frequency"]
+    template_vars["sexual_health_ed_description"] = _get_text_control_value("sexual_health_ed_description_text")
+    template_vars["ed_description"] = template_vars["sexual_health_ed_description"]
+    template_vars["sexual_health_ed_characterization"] = _get_text_control_value("sexual_health_ed_characterization_text")
+    template_vars["ed_characterization"] = template_vars["sexual_health_ed_characterization"]
+    template_vars["sexual_health_ehs"] = _get_text_control_value("sexual_health_ehs_text")
+    template_vars["ehs"] = template_vars["sexual_health_ehs"]
+    template_vars["sexual_health_pep_score"] = _get_text_control_value("sexual_health_pep_text")
+    template_vars["pep_score"] = template_vars["sexual_health_pep_score"]
+    template_vars["sexual_health_past_ed_treatments"] = _get_text_control_value("sexual_health_past_treatments_text") or "none reported"
+    template_vars["past_ed_treatments"] = template_vars["sexual_health_past_ed_treatments"]
+    template_vars["sexual_health_ros_positives"] = _get_text_control_value("sexual_health_ros_pos_text") or "none"
+    template_vars["ros_positives"] = template_vars["sexual_health_ros_positives"]
+    template_vars["sexual_health_ros_negatives"] = _get_text_control_value("sexual_health_ros_neg_text")
+    template_vars["ros_negatives"] = template_vars["sexual_health_ros_negatives"]
+
+    hair_loss_location = _get_text_control_value("sexual_health_hair_location_text") or template_vars.get("hair_loss_location", "")
+    hair_loss_additional_symptoms = _get_text_control_value("sexual_health_hair_sxx_text") or template_vars.get("hair_loss_additional_sxx", "")
+    template_vars["sexual_health_hair_loss_location"] = hair_loss_location
+    template_vars["hair_loss_location"] = hair_loss_location
+    template_vars["sexual_health_hair_loss_additional_symptoms"] = hair_loss_additional_symptoms
+    template_vars["hair_loss_additional_sxx"] = hair_loss_additional_symptoms
+
+    photoaging_medication = _get_text_control_value("photoaging_med_text")
+    photoaging_retinoid_history = _get_text_control_value("photoaging_retinoid_text")
+    photoaging_goals = _get_text_control_value("photoaging_goals_text")
+    template_vars["photoaging_medication"] = photoaging_medication
+    template_vars["photoaging_retinoid_history"] = photoaging_retinoid_history
+    template_vars["photoaging_retinoid"] = photoaging_retinoid_history
+    template_vars["retinoid_history"] = photoaging_retinoid_history
+    template_vars["photoaging_goals"] = photoaging_goals
+    template_vars["skin_goals"] = photoaging_goals
+
+    photoaging_exam_findings = []
+    try:
+        if hasattr(frame, "photoaging_exam_fine_lines") and frame.photoaging_exam_fine_lines.GetValue():
+            photoaging_exam_findings.append("fine lines")
+        if hasattr(frame, "photoaging_exam_wrinkles") and frame.photoaging_exam_wrinkles.GetValue():
+            photoaging_exam_findings.append("wrinkles")
+        if hasattr(frame, "photoaging_exam_crows_feet") and frame.photoaging_exam_crows_feet.GetValue():
+            photoaging_exam_findings.append("crow's feet")
+        if hasattr(frame, "photoaging_exam_pigmentation") and frame.photoaging_exam_pigmentation.GetValue():
+            photoaging_exam_findings.append("pigmentation changes")
+        if hasattr(frame, "photoaging_exam_age_spots") and frame.photoaging_exam_age_spots.GetValue():
+            photoaging_exam_findings.append("age spots")
+        if hasattr(frame, "photoaging_exam_melasma") and frame.photoaging_exam_melasma.GetValue():
+            photoaging_exam_findings.append("melasma")
+        if hasattr(frame, "photoaging_exam_texture_changes") and frame.photoaging_exam_texture_changes.GetValue():
+            photoaging_exam_findings.append("texture changes")
+        if hasattr(frame, "photoaging_exam_enlarged_pores") and frame.photoaging_exam_enlarged_pores.GetValue():
+            photoaging_exam_findings.append("enlarged pores")
+        if hasattr(frame, "photoaging_exam_loss_elasticity") and frame.photoaging_exam_loss_elasticity.GetValue():
+            photoaging_exam_findings.append("loss of elasticity")
+        if hasattr(frame, "photoaging_exam_inflammation") and frame.photoaging_exam_inflammation.GetValue():
+            photoaging_exam_findings.append("signs of inflammation")
+        if hasattr(frame, "photoaging_exam_scarring") and frame.photoaging_exam_scarring.GetValue():
+            photoaging_exam_findings.append("acne scarring")
+        if hasattr(frame, "photoaging_exam_normal") and frame.photoaging_exam_normal.GetValue():
+            photoaging_exam_findings.append("no significant findings")
+    except Exception:
+        photoaging_exam_findings = []
+    if photoaging_exam_findings:
+        template_vars["exam_text"] = "Images reviewed showing " + ", ".join(photoaging_exam_findings)
+    else:
+        template_vars["exam_text"] = "Images reviewed"
+
+    pa_medication = _get_text_control_value("pa_med_text")
+    pa_bp = _get_text_control_value("pa_bp_text")
+    pa_pulse = _get_text_control_value("pa_pulse_text")
+    pa_situations = _get_text_control_value("pa_situations_text")
+    pa_symptoms = _get_text_control_value("pa_symptoms_text")
+    template_vars["performance_anxiety_medication"] = pa_medication
+    template_vars["pa_medication"] = pa_medication
+    template_vars["performance_anxiety_blood_pressure"] = pa_bp
+    template_vars["pa_bp"] = pa_bp
+    template_vars["performance_anxiety_pulse"] = pa_pulse
+    template_vars["pa_pulse"] = pa_pulse
+    template_vars["performance_anxiety_situations"] = pa_situations
+    template_vars["pa_situations"] = pa_situations
+    template_vars["performance_anxiety_symptoms"] = pa_symptoms
+    template_vars["pa_symptoms"] = pa_symptoms
+
+    fears = []
+    try:
+        if hasattr(frame, "pa_fear_new") and frame.pa_fear_new.GetValue():
+            fears.append("with new partners")
+        if hasattr(frame, "pa_fear_condom") and frame.pa_fear_condom.GetValue():
+            fears.append("when using a condom")
+        if hasattr(frame, "pa_fear_pressure") and frame.pa_fear_pressure.GetValue():
+            fears.append("when feeling pressured")
+    except Exception:
+        fears = []
+    template_vars["subject_suffix"] = (" " + ", ".join(fears)) if fears else ""
+
+    vitals_parts = []
+    if pa_bp:
+        vitals_parts.append(f"BP {pa_bp}")
+    if pa_pulse:
+        vitals_parts.append(f"Pulse {pa_pulse}")
+    template_vars["vitals_line"] = f"O: {', '.join(vitals_parts)}\n\n" if vitals_parts else ""
+
+    if current_tab == "Performance Anxiety":
+        try:
+            if hasattr(frame, "pa_response_good_rb") and frame.pa_response_good_rb.GetValue():
+                template_vars["response"] = "a good"
+            elif hasattr(frame, "pa_response_partial_rb") and frame.pa_response_partial_rb.GetValue():
+                template_vars["response"] = "a partial"
+            elif hasattr(frame, "pa_response_poor_rb") and frame.pa_response_poor_rb.GetValue():
+                template_vars["response"] = "a poor"
+            else:
+                template_vars["response"] = "a satisfactory"
+        except Exception:
+            template_vars["response"] = "a satisfactory"
+        try:
+            if hasattr(frame, "pa_se_none_rb") and frame.pa_se_none_rb.GetValue():
+                template_vars["se_phrase"] = "without side effects"
+            elif hasattr(frame, "pa_se_with_rb") and frame.pa_se_with_rb.GetValue():
+                template_vars["se_phrase"] = "with reported side effects"
+            else:
+                template_vars["se_phrase"] = "without side effects"
+        except Exception:
+            template_vars["se_phrase"] = "without side effects"
+    else:
+        template_vars["response"] = "a satisfactory"
+        template_vars["se_phrase"] = "without side effects"
+
+    birth_control_medication = _get_text_control_value("bc_med_text")
+    birth_control_bp = _get_text_control_value("bc_bp_text") or "nr"
+    birth_control_lmp = _get_text_control_value("bc_lmp_text")
+    birth_control_history = _get_text_control_value("bc_history_changes_text") or template_vars.get("bc_med_history_changes", "") or template_vars.get("med_history_changes", "") or "none"
+    birth_control_side_effects = _get_text_control_value("bc_side_effects_text") or template_vars.get("bc_side_effects", "") or template_vars.get("side_effects", "")
+    wellbeing_hint = False
+    try:
+        normalized_side_effects, wellbeing_hint = frame._normalize_birth_control_side_effects()
+        if normalized_side_effects:
+            birth_control_side_effects = normalized_side_effects
+    except Exception:
+        pass
+    birth_control_side_effects = birth_control_side_effects or "none"
+    doing_well = wellbeing_hint and birth_control_side_effects == "none"
+    if birth_control_side_effects != "none" and wellbeing_hint:
+        doing_well = True
+    if birth_control_side_effects != "none" and not wellbeing_hint:
+        doing_well = False
+    try:
+        is_phrase, plan_phrase = frame._resolve_birth_control_plan_phrase(doing_well)
+    except Exception:
+        is_phrase, plan_phrase = ("is", "Continue present treatment with")
+
+    template_vars["birth_control_medication"] = birth_control_medication
+    template_vars["bc_medication"] = birth_control_medication
+    template_vars["birth_control_blood_pressure"] = birth_control_bp
+    template_vars["bc_bp"] = birth_control_bp
+    template_vars["blood_pressure"] = birth_control_bp
+    template_vars["birth_control_lmp"] = birth_control_lmp
+    template_vars["bc_lmp"] = birth_control_lmp
+    template_vars["lmp"] = birth_control_lmp
+    template_vars["birth_control_side_effects"] = birth_control_side_effects
+    template_vars["bc_side_effects"] = birth_control_side_effects
+    template_vars["side_effects"] = birth_control_side_effects
+    template_vars["birth_control_med_history_changes"] = birth_control_history
+    template_vars["bc_med_history_changes"] = birth_control_history
+    template_vars["med_history_changes"] = birth_control_history
+    template_vars["is_phrase"] = is_phrase
+    template_vars["plan_phrase"] = plan_phrase
+
+    return template_vars
+
+
 def _get_diagnosis_for_visit(visit_type: str) -> str:
     if visit_type == "Sexual Health":
         try:
@@ -9040,34 +10521,16 @@ def _get_diagnosis_for_visit(visit_type: str) -> str:
 
 
 def _quick_template_objective_line(visit_type: str) -> str:
+    context = _build_template_context(visit_type)
     if visit_type == "Hair Loss":
         return ""
     if visit_type == "Birth Control":
-        try:
-            bp_value = (
-                frame.bc_bp_text.GetValue().strip()
-                if hasattr(frame, "bc_bp_text")
-                else ""
-            )
-        except Exception:
-            bp_value = ""
-        return f"O: BP {bp_value}\n" if bp_value else "O: BP not required\n"
+        bp_value = context.get("blood_pressure", "")
+        return f"O: BP {bp_value}\n" if bp_value and bp_value.lower() != "nr" else "O: BP not required\n"
     if visit_type == "Performance Anxiety":
         vitals_parts: List[str] = []
-        try:
-            bp_value = (
-                frame.pa_bp_text.GetValue().strip()
-                if hasattr(frame, "pa_bp_text")
-                else ""
-            )
-            pulse_value = (
-                frame.pa_pulse_text.GetValue().strip()
-                if hasattr(frame, "pa_pulse_text")
-                else ""
-            )
-        except Exception:
-            bp_value = ""
-            pulse_value = ""
+        bp_value = context.get("pa_bp", "")
+        pulse_value = context.get("pa_pulse", "")
         if bp_value:
             vitals_parts.append(f"BP {bp_value}")
         if pulse_value:
@@ -9078,14 +10541,7 @@ def _quick_template_objective_line(visit_type: str) -> str:
             else "O: BP not required\n"
         )
     if visit_type == "Sexual Health":
-        try:
-            bp_value = (
-                frame.sexual_health_bp_text.GetValue().strip()
-                if hasattr(frame, "sexual_health_bp_text")
-                else ""
-            )
-        except Exception:
-            bp_value = ""
+        bp_value = context.get("bp", "")
         if bp_value and bp_value.lower() != "nr":
             return f"O: BP {bp_value}\n"
     return "O: BP not required\n"
@@ -9096,8 +10552,9 @@ def _build_quick_template_note(visit_type: str, template_name: str) -> str:
     if not spec:
         raise KeyError(f"No quick template spec for {visit_type} / {template_name}")
 
-    medication = _get_active_medication_for_visit(visit_type) or "current treatment"
-    diagnosis = _get_diagnosis_for_visit(visit_type)
+    context = _build_template_context(visit_type)
+    medication = context.get("medication") or "current treatment"
+    diagnosis = context.get("visit_diagnosis") or context.get("diagnoses") or "Diagnosis"
     objective_line = _quick_template_objective_line(visit_type)
     kind = spec.get("kind", "")
 
@@ -9251,227 +10708,8 @@ def insert_template_at_cursor(insert_source: str = "default"):
     try:
         # Get the template content
         template_content = templates.get(template_name, "")
-
-        # Prepare variables for template substitution
-        template_vars = {}
-
-        # Add grabbed variables
-        for var_name, value in grabbed_vars.items():
-            template_vars[var_name] = value
-
-        # Determine which tab we're inserting for
         current_tab = _resolve_effective_template_visit_type()
-
-        # Shared template vars
-        template_vars["diagnoses"] = diagnoses[0]
-        template_vars["pmh"] = build_pmh_text()
-        # Determine {medication} from the ACTIVE tab's text field
-        active_med = ""
-        if current_tab == "Hair Loss":
-            active_med = (
-                frame.hair_med_text.GetValue().strip()
-                if hasattr(frame, "hair_med_text")
-                else ""
-            )
-        elif current_tab == "Sexual Health":
-            active_med = (
-                frame.sexual_health_med_text.GetValue().strip()
-                if hasattr(frame, "sexual_health_med_text")
-                else ""
-            )
-        elif current_tab == "Photoaging":
-            active_med = (
-                frame.photoaging_med_text.GetValue().strip()
-                if hasattr(frame, "photoaging_med_text")
-                else ""
-            )
-        elif current_tab == "Performance Anxiety":
-            active_med = (
-                frame.pa_med_text.GetValue().strip()
-                if hasattr(frame, "pa_med_text")
-                else ""
-            )
-        elif current_tab == "Birth Control":
-            active_med = (
-                frame.bc_med_text.GetValue().strip()
-                if hasattr(frame, "bc_med_text")
-                else ""
-            )
-        template_vars["medication"] = active_med if active_med else medication_value[0]
-
-        # ============================================================
-        # Tab-specific variables (Hair, Sexual Health, Photoaging, PA)
-        # ============================================================
-
-        # --- Hair Loss tab variables ---
-        try:
-            template_vars["hvar"] = frame.hair_hvar_text.GetValue().strip()
-            template_vars["hsx"] = frame.hair_hsx_text.GetValue().strip()
-
-            # (medication is resolved from active tab above â€” no per-tab override here)
-
-            # Build objective_section from hair exam checkboxes
-            hair_exam_findings = []
-            if frame.hair_exam_front_hairline.GetValue():
-                hair_exam_findings.append("front hairline")
-            if frame.hair_exam_top_crown.GetValue():
-                hair_exam_findings.append("top/crown")
-            if frame.hair_exam_widening_part.GetValue():
-                hair_exam_findings.append("widening of the part")
-            if frame.hair_exam_diffuse_thinning.GetValue():
-                hair_exam_findings.append("diffuse thinning")
-            if frame.hair_exam_confluent.GetValue():
-                hair_exam_findings.append("confluent from the front hairline to the crown")
-            if frame.hair_exam_near_front.GetValue():
-                hair_exam_findings.append("near the front with sparing of the hairline")
-
-            if hair_exam_findings:
-                exam_text = ", ".join(hair_exam_findings)
-                template_vars["objective_section"] = f"O: Images reviewed showing hair loss at {exam_text}\n\n"
-            else:
-                template_vars["objective_section"] = ""
-        except AttributeError:
-            # Controls may not exist yet during startup
-            template_vars["hvar"] = ""
-            template_vars["hsx"] = ""
-            template_vars["objective_section"] = ""
-
-        # --- Sexual Health tab variables ---
-        try:
-            bp_val = frame.sexual_health_bp_text.GetValue().strip()
-            template_vars["bp"] = bp_val if bp_val else "not recorded"
-
-            # (medication is resolved from active tab above â€” no per-tab override here)
-
-            # Response text based on followup/initial
-            sh_response = frame.sexual_health_response_choice.GetStringSelection() if hasattr(frame, 'sexual_health_response_choice') else ""
-            template_vars["response_text"] = sh_response if sh_response else "a satisfactory response"
-
-            # Plan action text
-            sh_plan = frame.sexual_health_plan_choice.GetStringSelection() if hasattr(frame, 'sexual_health_plan_choice') else ""
-            template_vars["action_text"] = sh_plan if sh_plan else "Continue present treatment"
-
-            # SH Initial visit template variables
-            template_vars["age"] = getattr(frame, 'sexual_health_age_text', None) and frame.sexual_health_age_text.GetValue().strip() or ""
-            template_vars["visit_type"] = getattr(frame, 'sexual_health_visit_type_text', None) and frame.sexual_health_visit_type_text.GetValue().strip() or "sexual health"
-            template_vars["rapidity_of_onset"] = getattr(frame, 'sexual_health_onset_text', None) and frame.sexual_health_onset_text.GetValue().strip() or ""
-            template_vars["frequency"] = getattr(frame, 'sexual_health_frequency_text', None) and frame.sexual_health_frequency_text.GetValue().strip() or ""
-            template_vars["ed_description"] = getattr(frame, 'sexual_health_ed_description_text', None) and frame.sexual_health_ed_description_text.GetValue().strip() or ""
-            template_vars["ed_characterization"] = getattr(frame, 'sexual_health_ed_characterization_text', None) and frame.sexual_health_ed_characterization_text.GetValue().strip() or ""
-            template_vars["ehs"] = getattr(frame, 'sexual_health_ehs_text', None) and frame.sexual_health_ehs_text.GetValue().strip() or ""
-            template_vars["pep_score"] = getattr(frame, 'sexual_health_pep_text', None) and frame.sexual_health_pep_text.GetValue().strip() or ""
-            template_vars["past_ed_treatments"] = getattr(frame, 'sexual_health_past_treatments_text', None) and frame.sexual_health_past_treatments_text.GetValue().strip() or "none reported"
-            template_vars["ros_positives"] = getattr(frame, 'sexual_health_ros_pos_text', None) and frame.sexual_health_ros_pos_text.GetValue().strip() or "none"
-            template_vars["ros_negatives"] = getattr(frame, 'sexual_health_ros_neg_text', None) and frame.sexual_health_ros_neg_text.GetValue().strip() or ""
-        except AttributeError:
-            template_vars["bp"] = "not recorded"
-            template_vars["response_text"] = "a satisfactory response"
-            template_vars["action_text"] = "Continue present treatment"
-            template_vars["age"] = ""
-            template_vars["visit_type"] = "sexual health"
-            template_vars["rapidity_of_onset"] = ""
-            template_vars["frequency"] = ""
-            template_vars["ed_description"] = ""
-            template_vars["ed_characterization"] = ""
-            template_vars["ehs"] = ""
-            template_vars["pep_score"] = ""
-            template_vars["past_ed_treatments"] = "none reported"
-            template_vars["ros_positives"] = "none"
-            template_vars["ros_negatives"] = ""
-
-        # --- Photoaging tab variables ---
-        try:
-            template_vars["retinoid_history"] = frame.photoaging_retinoid_text.GetValue().strip() if hasattr(frame, 'photoaging_retinoid_text') else ""
-
-            # (medication is resolved from active tab above â€” no per-tab override here)
-
-            # Build exam_text from photoaging exam checkboxes
-            photoaging_exam_findings = []
-            if hasattr(frame, 'photoaging_exam_fine_lines') and frame.photoaging_exam_fine_lines.GetValue():
-                photoaging_exam_findings.append("fine lines")
-            if hasattr(frame, 'photoaging_exam_wrinkles') and frame.photoaging_exam_wrinkles.GetValue():
-                photoaging_exam_findings.append("wrinkles")
-            if hasattr(frame, 'photoaging_exam_crows_feet') and frame.photoaging_exam_crows_feet.GetValue():
-                photoaging_exam_findings.append("crow's feet")
-            if hasattr(frame, 'photoaging_exam_pigmentation') and frame.photoaging_exam_pigmentation.GetValue():
-                photoaging_exam_findings.append("pigmentation changes")
-            if hasattr(frame, 'photoaging_exam_age_spots') and frame.photoaging_exam_age_spots.GetValue():
-                photoaging_exam_findings.append("age spots")
-            if hasattr(frame, 'photoaging_exam_melasma') and frame.photoaging_exam_melasma.GetValue():
-                photoaging_exam_findings.append("melasma")
-            if hasattr(frame, 'photoaging_exam_texture_changes') and frame.photoaging_exam_texture_changes.GetValue():
-                photoaging_exam_findings.append("texture changes")
-            if hasattr(frame, 'photoaging_exam_enlarged_pores') and frame.photoaging_exam_enlarged_pores.GetValue():
-                photoaging_exam_findings.append("enlarged pores")
-            if hasattr(frame, 'photoaging_exam_loss_elasticity') and frame.photoaging_exam_loss_elasticity.GetValue():
-                photoaging_exam_findings.append("loss of elasticity")
-            if hasattr(frame, 'photoaging_exam_inflammation') and frame.photoaging_exam_inflammation.GetValue():
-                photoaging_exam_findings.append("signs of inflammation")
-            if hasattr(frame, 'photoaging_exam_scarring') and frame.photoaging_exam_scarring.GetValue():
-                photoaging_exam_findings.append("acne scarring")
-            if hasattr(frame, 'photoaging_exam_normal') and frame.photoaging_exam_normal.GetValue():
-                photoaging_exam_findings.append("no significant findings")
-
-            if photoaging_exam_findings:
-                template_vars["exam_text"] = "Images reviewed showing " + ", ".join(photoaging_exam_findings)
-            else:
-                template_vars["exam_text"] = "Images reviewed"
-        except AttributeError:
-            template_vars["retinoid_history"] = ""
-            template_vars["exam_text"] = "Images reviewed"
-
-        # --- Performance Anxiety tab variables ---
-        try:
-            # (medication is resolved from active tab above â€” no per-tab override here)
-
-            # Build subject_suffix from situational fears checkboxes
-            fears = []
-            if hasattr(frame, 'pa_fear_new') and frame.pa_fear_new.GetValue():
-                fears.append("with new partners")
-            if hasattr(frame, 'pa_fear_condom') and frame.pa_fear_condom.GetValue():
-                fears.append("when using a condom")
-            if hasattr(frame, 'pa_fear_pressure') and frame.pa_fear_pressure.GetValue():
-                fears.append("when feeling pressured")
-            template_vars["subject_suffix"] = (" " + ", ".join(fears)) if fears else ""
-
-            # Build vitals_line from BP and pulse
-            bp_val = frame.pa_bp_text.GetValue().strip() if hasattr(frame, 'pa_bp_text') else ""
-            pulse_val = frame.pa_pulse_text.GetValue().strip() if hasattr(frame, 'pa_pulse_text') else ""
-            if bp_val or pulse_val:
-                vitals_parts = []
-                if bp_val:
-                    vitals_parts.append(f"BP {bp_val}")
-                if pulse_val:
-                    vitals_parts.append(f"Pulse {pulse_val}")
-                template_vars["vitals_line"] = "O: " + ", ".join(vitals_parts) + "\n\n"
-            else:
-                template_vars["vitals_line"] = ""
-
-            # Response for follow-up (only override when on PA tab to avoid clobbering T tab's response)
-            if current_tab == "Performance Anxiety":
-                if hasattr(frame, 'pa_response_good_rb') and frame.pa_response_good_rb.GetValue():
-                    template_vars["response"] = "a good"
-                elif hasattr(frame, 'pa_response_partial_rb') and frame.pa_response_partial_rb.GetValue():
-                    template_vars["response"] = "a partial"
-                elif hasattr(frame, 'pa_response_poor_rb') and frame.pa_response_poor_rb.GetValue():
-                    template_vars["response"] = "a poor"
-                else:
-                    template_vars["response"] = "a satisfactory"
-
-            # Side effects phrase (only for PA tab)
-            if current_tab == "Performance Anxiety":
-                if hasattr(frame, 'pa_se_none_rb') and frame.pa_se_none_rb.GetValue():
-                    template_vars["se_phrase"] = "without side effects"
-                elif hasattr(frame, 'pa_se_with_rb') and frame.pa_se_with_rb.GetValue():
-                    template_vars["se_phrase"] = "with reported side effects"
-                else:
-                    template_vars["se_phrase"] = "without side effects"
-            else:
-                template_vars["se_phrase"] = "without side effects"
-        except AttributeError:
-            template_vars["subject_suffix"] = ""
-            template_vars["vitals_line"] = ""
-            template_vars["se_phrase"] = "without side effects"
+        template_vars = _build_template_context(current_tab)
 
         # Format the template
         if quick_template_spec is not None:
@@ -16404,7 +17642,9 @@ class MyFrame(wx.Frame):
     try {{
         const body = document && document.body;
         if (!body) return null;
-        let txt = body.innerText || body.textContent || '';
+        const clone = body.cloneNode(true);
+        clone.querySelectorAll('[id^="emr-"]').forEach((node) => node.remove());
+        let txt = clone.innerText || clone.textContent || '';
         if (!txt) return null;
         txt = txt.replace(/\s+/g, ' ').trim();
         if (!txt) return null;
@@ -16558,10 +17798,12 @@ class MyFrame(wx.Frame):
     def _start_cdp_visit_monitor(self):
         def loop():
             self._cdp_log("Starting CDP visit monitor loopâ€¦")
+            stable_detect_count = 0
             while self._cdp_monitor_running and not getattr(self, "_is_closing", False):
                 try:
                     self._cdp_connect_driver()
                     if not self._cdp_driver:
+                        stable_detect_count = 0
                         time.sleep(2)
                         continue
 
@@ -16580,18 +17822,21 @@ class MyFrame(wx.Frame):
                         vt_raw = self._classify_visit_type(txt)
                         canonical = self._canonicalize_visit_type(vt_raw)
                         display = canonical or vt_raw or "Unknown"
+                        state_changed = False
 
                         url_changed = actual_url != self._cdp_active_url
                         if url_changed:
                             self._cdp_log(f"URL change: {self._cdp_active_url} -> {actual_url}")
                             self._cdp_active_url = actual_url
                             self._cdp_last_grab_key = None
+                            state_changed = True
                             # Re-inject JS overlay if it was lost during navigation
                             if self._js_overlay_active:
                                 self._queue_overlay_cmd("reinject")
 
                         if display != self._cdp_last_display:
                             self._cdp_last_display = display
+                            state_changed = True
                             wx.CallAfter(self.visit_type_text.SetLabel, f"Visit type: {display}")
                             # Update JS overlay visit type
                             if self._js_overlay_active:
@@ -16600,6 +17845,7 @@ class MyFrame(wx.Frame):
                         key = (actual_url, canonical or display)
                         if key != self._cdp_last_visit_key:
                             self._cdp_last_visit_key = key
+                            state_changed = True
                             self._cdp_log(f"Visit type: {display} (from: {txt})")
                             wx.CallAfter(self.refresh_patient_location_async)
                             if canonical:
@@ -16609,7 +17855,16 @@ class MyFrame(wx.Frame):
                                     self._queue_auto_grab(canonical, actual_url)
                         elif url_changed:
                             wx.CallAfter(self.refresh_patient_location_async)
+
+                        if state_changed:
+                            stable_detect_count = 0
+                        else:
+                            stable_detect_count = min(
+                                stable_detect_count + 1,
+                                CDP_STABLE_POLLS_BEFORE_BACKOFF + 1,
+                            )
                     else:
+                        stable_detect_count = 0
                         if self._cdp_active_url is not None:
                             self._cdp_log("EMR visit page no longer found")
                             self._cdp_active_url = None
@@ -16618,11 +17873,23 @@ class MyFrame(wx.Frame):
                             self._cdp_last_grab_key = None
                             wx.CallAfter(self.visit_type_text.SetLabel, "Visit type: Unknown")
 
-                    time.sleep(CDP_POLL_INTERVAL_SEC)
+                    poll_interval = CDP_POLL_INTERVAL_SEC
+                    if (
+                        self._cdp_active_url
+                        and stable_detect_count >= CDP_STABLE_POLLS_BEFORE_BACKOFF
+                    ):
+                        poll_interval = (
+                            CDP_OVERLAY_STABLE_POLL_INTERVAL_SEC
+                            if self._js_overlay_active
+                            else CDP_STABLE_POLL_INTERVAL_SEC
+                        )
+
+                    time.sleep(poll_interval)
                 except Exception as exc:
                     self._cdp_log(f"CDP monitor error: {exc}")
                     self._cdp_driver = None
                     self._cdp_driver_thread_id = None
+                    stable_detect_count = 0
                     time.sleep(2)
 
         if self._cdp_monitor_thread is None or not self._cdp_monitor_thread.is_alive():
@@ -16674,6 +17941,98 @@ class MyFrame(wx.Frame):
         )
         self._js_overlay_thread.start()
 
+    def _overlay_find_target_page(self, browser, preferred_url=None):
+        """Return the best current page candidate for the overlay thread."""
+        try:
+            contexts = list(getattr(browser, "contexts", []) or [])
+        except Exception:
+            return None
+
+        normalized_preferred = self._overlay_normalize_monitored_url(
+            preferred_url or self._cdp_active_url or ""
+        )
+        first_page = None
+        first_emr_page = None
+
+        for ctx in contexts:
+            try:
+                pages = list(getattr(ctx, "pages", []) or [])
+            except Exception:
+                continue
+            for candidate in pages:
+                if first_page is None:
+                    first_page = candidate
+                try:
+                    candidate_url = getattr(candidate, "url", "") or ""
+                except Exception:
+                    candidate_url = ""
+                candidate_norm = self._overlay_normalize_monitored_url(candidate_url)
+                if normalized_preferred and candidate_norm == normalized_preferred:
+                    return candidate
+                if first_emr_page is None and _is_grab_target_emr_url(candidate_url):
+                    first_emr_page = candidate
+
+        return first_emr_page or first_page
+
+    def _overlay_bootstrap_page(self, page, announce_recovery=False):
+        """Bind the overlay to a page, inject it, and republish current state."""
+        if page is None:
+            raise RuntimeError("No page available for overlay bootstrap")
+
+        try:
+            page.wait_for_load_state("domcontentloaded", timeout=5000)
+        except Exception:
+            pass
+
+        self._js_overlay_page = page
+        print(f"[JS OVERLAY] Binding overlay to: {getattr(page, 'url', '')[:120]}")
+
+        self._register_overlay_exposed_functions(page)
+        result = page.evaluate(OVERLAY_JS)
+        print(f"[JS OVERLAY] Injection result: {result}")
+
+        visit_type = self._js_overlay_visit_type or self._cdp_last_display or "Unknown"
+        self._overlay_eval_push_visit(page, visit_type)
+        self._overlay_eval_push_vars(page)
+        self._overlay_eval_push_autoclicker_state(page)
+        self._overlay_eval_push_invisit_autoclicker_state(page)
+        self._overlay_eval_push_keep_awake_state(page)
+        self._overlay_eval_push_dark_mode(page)
+        self._overlay_eval_push_dashboard_payroll(page)
+        self._overlay_eval_push_selector_workbench(page, visit_type)
+        wx.CallAfter(self.update_url_display, getattr(page, "url", "") or "")
+        if announce_recovery:
+            self._overlay_eval_push_status(page, "Overlay reconnected")
+
+    def _overlay_recover_page(self, browser, current_page=None, reason="page change"):
+        """Reacquire a live page and rebind the overlay after navigation or disconnect."""
+        preferred_url = ""
+        if current_page is not None:
+            try:
+                preferred_url = getattr(current_page, "url", "") or ""
+            except Exception:
+                preferred_url = ""
+        if not preferred_url:
+            preferred_url = self._cdp_active_url or ""
+
+        deadline = time.monotonic() + 12.0
+        last_error = None
+        while self._js_overlay_active and time.monotonic() < deadline:
+            page = self._overlay_find_target_page(browser, preferred_url=preferred_url)
+            if page is None:
+                time.sleep(0.25)
+                continue
+            try:
+                self._overlay_bootstrap_page(page, announce_recovery=True)
+                return page
+            except Exception as exc:
+                last_error = exc
+                time.sleep(0.25)
+
+        if last_error is not None:
+            raise RuntimeError(f"Overlay recovery failed after {reason}: {last_error}")
+        raise RuntimeError(f"Overlay recovery failed after {reason}: no page found")
+
     def _overlay_thread_run(self):
         """Dedicated thread that owns the Playwright instance for the JS overlay.
 
@@ -16687,61 +18046,47 @@ class MyFrame(wx.Frame):
             pw = sync_playwright().start()
             browser = pw.chromium.connect_over_cdp(f"http://127.0.0.1:{CDP_DEBUG_PORT}")
 
-            # Find EMR page
-            for ctx in browser.contexts:
-                for p in ctx.pages:
-                    url_lower = p.url.lower()
-                    if "emr" in url_lower or "hims" in url_lower:
-                        page = p
-                        break
-                if page:
-                    break
-            # Fallback: first page
-            if page is None:
-                for ctx in browser.contexts:
-                    for p in ctx.pages:
-                        page = p
-                        break
-                    if page:
-                        break
+            page = self._overlay_find_target_page(browser, preferred_url=self._cdp_active_url)
             if page is None:
                 wx.CallAfter(self._on_overlay_start_failed, "No browser page found")
                 return
 
-            self._js_overlay_page = page  # Read-only elsewhere
-            print(f"[JS OVERLAY] Thread connected to: {page.url[:60]}")
-
-            # Register exposed functions (callbacks fire on this thread)
-            self._register_overlay_exposed_functions(page)
-
-            # Inject overlay
-            result = page.evaluate(OVERLAY_JS)
-            print(f"[JS OVERLAY] Injection result: {result}")
-
-            # Push initial state
-            visit_type = (
-                self._js_overlay_visit_type or self._cdp_last_display or "Unknown"
-            )
-            self._overlay_eval_push_visit(page, visit_type)
-            self._overlay_eval_push_vars(page)
-            self._overlay_eval_push_autoclicker_state(page)
-            self._overlay_eval_push_invisit_autoclicker_state(page)
-            self._overlay_eval_push_keep_awake_state(page)
-            self._overlay_eval_push_dark_mode(page)
-            self._overlay_eval_push_dashboard_payroll(page)
-            self._overlay_eval_push_selector_workbench(page, visit_type)
+            self._overlay_bootstrap_page(page)
 
             # Hide Python window
             wx.CallAfter(self.Hide)
             print("[JS OVERLAY] Python window hidden, overlay active")
 
             # Command loop â€” pump Playwright events + process queued commands
+            next_overlay_probe_ts = time.monotonic() + JS_OVERLAY_PROBE_INTERVAL_SEC
             while self._js_overlay_active:
                 try:
                     page.wait_for_timeout(100)  # Keeps Playwright event loop alive
-                except Exception:
-                    print("[JS OVERLAY] Page disconnected")
-                    break
+                except Exception as exc:
+                    print(f"[JS OVERLAY] Page heartbeat lost: {exc}")
+                    page = self._overlay_recover_page(browser, page, reason="page disconnect")
+                    next_overlay_probe_ts = time.monotonic() + JS_OVERLAY_PROBE_INTERVAL_SEC
+                    continue
+
+                now = time.monotonic()
+                if now >= next_overlay_probe_ts:
+                    next_overlay_probe_ts = now + JS_OVERLAY_PROBE_INTERVAL_SEC
+                    try:
+                        overlay_present = bool(
+                            page.evaluate(
+                                "!!document.getElementById('emr-assist-overlay')"
+                            )
+                        )
+                    except Exception as exc:
+                        print(f"[JS OVERLAY] Overlay probe failed: {exc}")
+                        page = self._overlay_recover_page(browser, page, reason="overlay probe failure")
+                        next_overlay_probe_ts = time.monotonic() + JS_OVERLAY_PROBE_INTERVAL_SEC
+                        continue
+                    if not overlay_present:
+                        print("[JS OVERLAY] Overlay DOM missing; restoring overlay")
+                        self._overlay_bootstrap_page(page, announce_recovery=True)
+                        next_overlay_probe_ts = time.monotonic() + JS_OVERLAY_PROBE_INTERVAL_SEC
+                        continue
 
                 # Drain command queue
                 while True:
@@ -17066,6 +18411,9 @@ class MyFrame(wx.Frame):
             workbench["template_file"] = os.path.basename(
                 get_template_file_path(visit_label)
             )
+            workbench["known_template_vars"] = sorted(
+                set(_build_template_context(visit_label).keys())
+            )
             page.evaluate(
                 f"window.__emrUpdateSelectorWorkbench({json.dumps(workbench)})"
             )
@@ -17099,6 +18447,8 @@ class MyFrame(wx.Frame):
         js = r"""
 () => {
     const normalize = (text) => String(text || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    const overlayRoot = document.getElementById('emr-assist-overlay');
+    const isOverlayNode = (el) => !!(overlayRoot && el && (el === overlayRoot || overlayRoot.contains(el)));
     const isVisible = (el) => {
         if (!el) return false;
         const style = window.getComputedStyle(el);
@@ -17106,7 +18456,8 @@ class MyFrame(wx.Frame):
         const rect = el.getBoundingClientRect();
         return rect.width >= 0 && rect.height >= 0;
     };
-    const allNodes = Array.from(document.querySelectorAll('div, span, p, td, strong, h1, h2, h3, h4, h5, h6, label'));
+    const allNodes = Array.from(document.querySelectorAll('div, span, p, td, strong, h1, h2, h3, h4, h5, h6, label'))
+        .filter((el) => !isOverlayNode(el));
     const preferredSelectors = 'div.css-1rynq56.r-cqee49, span.css-1rynq56.r-cqee49';
 
     function findLabel(labelText) {
@@ -17123,7 +18474,7 @@ class MyFrame(wx.Frame):
         const results = [];
         const seen = new Set();
         const push = (el) => {
-            if (!el || seen.has(el) || el === labelEl || labelEl.contains(el) || !isVisible(el)) return;
+            if (!el || seen.has(el) || el === labelEl || labelEl.contains(el) || isOverlayNode(el) || !isVisible(el)) return;
             seen.add(el);
             results.push(el);
         };
@@ -18058,20 +19409,8 @@ html.emr-assist-dark-page body > :not(#emr-assist-overlay) [style*="overflow: au
                 "!!document.getElementById('emr-assist-overlay')"
             )
             if not still_there:
-                print("[JS OVERLAY] Overlay lost after navigation, re-injectingâ€¦")
-                self._register_overlay_exposed_functions(page)
-                page.evaluate(OVERLAY_JS)
-                self._overlay_eval_push_dark_mode(page)
-                visit_type = (
-                    self._js_overlay_visit_type or self._cdp_last_display or "Unknown"
-                )
-                self._overlay_eval_push_visit(page, visit_type)
-                self._overlay_eval_push_vars(page)
-                self._overlay_eval_push_autoclicker_state(page)
-                self._overlay_eval_push_invisit_autoclicker_state(page)
-                self._overlay_eval_push_keep_awake_state(page)
-                self._overlay_eval_push_dashboard_payroll(page)
-                self._overlay_eval_push_selector_workbench(page, visit_type)
+                print("[JS OVERLAY] Overlay lost after navigation, re-injecting...")
+                self._overlay_bootstrap_page(page, announce_recovery=True)
         except Exception as exc:
             print(f"[JS OVERLAY] Re-injection error: {exc}")
 
@@ -19362,11 +20701,12 @@ html.emr-assist-dark-page body > :not(#emr-assist-overlay) [style*="overflow: au
 
     def insert_performance_anxiety_note(self, initial=False, followup=False):
         """Generate and type a Performance Anxiety note."""
-        med = self.pa_med_text.GetValue().strip()
-        situations = self.pa_situations_text.GetValue().strip()
-        symptoms = self.pa_symptoms_text.GetValue().strip()
-        bp = self.pa_bp_text.GetValue().strip() or 'nr'
-        pulse = self.pa_pulse_text.GetValue().strip() or 'nr'
+        context = _build_template_context("Performance Anxiety")
+        med = context.get("medication", "").strip()
+        situations = context.get("pa_situations", "").strip()
+        symptoms = context.get("pa_symptoms", "").strip()
+        bp = context.get("pa_bp", "").strip() or 'nr'
+        pulse = context.get("pa_pulse", "").strip() or 'nr'
 
         vitals_line = ''
         if bp != 'nr' or pulse != 'nr':
@@ -19474,8 +20814,9 @@ html.emr-assist-dark-page body > :not(#emr-assist-overlay) [style*="overflow: au
         return "is not", "Change treatment to"
 
     def insert_birth_control_initial_note(self):
-        med = (self.bc_med_text.GetValue() or '').strip()
-        bp = (self.bc_bp_text.GetValue() or '').strip() or 'nr'
+        context = _build_template_context("Birth Control")
+        med = context.get("medication", "").strip()
+        bp = context.get("blood_pressure", "").strip() or 'nr'
         pmh_summary = self._format_birth_control_pmh()
         if not med:
             wx.MessageBox('No medication captured. Use Grab or enter manually.', 'Nothing to Insert', wx.ICON_WARNING)
@@ -19499,20 +20840,17 @@ html.emr-assist-dark-page body > :not(#emr-assist-overlay) [style*="overflow: au
             frame.Show(); frame.Raise()
 
     def insert_birth_control_followup_note(self):
-        med = (self.bc_med_text.GetValue() or '').strip()
-        bp = (self.bc_bp_text.GetValue() or '').strip() or 'nr'
-        med_history_changes = (self.bc_history_changes_text.GetValue() or '').strip() or 'none'
-        side_effects_text, wellbeing_hint = self._normalize_birth_control_side_effects()
-        doing_well = wellbeing_hint and side_effects_text == 'none'
-        if side_effects_text != 'none' and wellbeing_hint:
-            doing_well = True
-        if side_effects_text != 'none' and not wellbeing_hint:
-            doing_well = False
+        context = _build_template_context("Birth Control")
+        med = context.get("medication", "").strip()
+        bp = context.get("blood_pressure", "").strip() or 'nr'
+        med_history_changes = context.get("med_history_changes", "").strip() or 'none'
+        side_effects_text = context.get("side_effects", "").strip() or 'none'
         if not med:
             wx.MessageBox('No medication captured. Use Grab or enter manually.', 'Nothing to Insert', wx.ICON_WARNING)
             return
 
-        is_phrase, plan_phrase = self._resolve_birth_control_plan_phrase(doing_well)
+        is_phrase = context.get("is_phrase", "is")
+        plan_phrase = context.get("plan_phrase", "Continue present treatment with")
 
         note = (
             "S: The patient reports {} doing well on treatment.\n"
@@ -20362,9 +21700,10 @@ html.emr-assist-dark-page body > :not(#emr-assist-overlay) [style*="overflow: au
 
     def insert_sexual_health_note(self):
         """Insert a sexual health follow-up note based on captured variables."""
-        med = self.sexual_health_med_text.GetValue().strip()
-        effectiveness = self.sexual_health_effectiveness_text.GetValue().strip()
-        bp_var = self._normalize_sexual_health_bp(self.sexual_health_bp_text.GetValue())
+        context = _build_template_context("Sexual Health")
+        med = context.get("medication", "").strip()
+        effectiveness = context.get("sexual_health_effectiveness", "").strip()
+        bp_var = self._normalize_sexual_health_bp(context.get("sexual_health_bp") or context.get("bp"))
 
         if not med:
             wx.MessageBox('No medication captured. Use Grab or enter values manually.', 'Nothing to Insert', wx.ICON_WARNING)
@@ -20417,6 +21756,7 @@ html.emr-assist-dark-page body > :not(#emr-assist-overlay) [style*="overflow: au
     def insert_sexual_health_brief_template(self):
         """Insert a brief Sexual Health plan note using external template if available."""
         try:
+            context = _build_template_context("Sexual Health")
             # Gather diagnoses from the Sexual Health tab checkboxes
             dx_list = []
             if self.sexual_health_dx_ed.GetValue():
@@ -20428,7 +21768,7 @@ html.emr-assist-dark-page body > :not(#emr-assist-overlay) [style*="overflow: au
             diagnosis_text = ", ".join(dx_list)
 
             # Medication from Sexual Health tab field
-            med = (self.sexual_health_med_text.GetValue() or "").strip()
+            med = context.get("medication", "").strip()
 
             # Prefer external template
             tpl = templates.get("SH Plan")
@@ -20454,10 +21794,11 @@ html.emr-assist-dark-page body > :not(#emr-assist-overlay) [style*="overflow: au
 
     def insert_sexual_health_change_template(self):
         """Insert a Sexual Health change template reflecting cadence, dose, or medication updates."""
+        context = _build_template_context("Sexual Health")
         change_focus = (self.sexual_health_change_choice.GetStringSelection() or "").strip()
         change_detail = (self.sexual_health_change_detail.GetValue() or "").strip()
-        med = (self.sexual_health_med_text.GetValue() or "").strip()
-        bp_var = (self.sexual_health_bp_text.GetValue() or "").strip()
+        med = context.get("medication", "").strip()
+        bp_var = (context.get("sexual_health_bp") or context.get("bp") or "").strip()
         if not bp_var or bp_var == 'nr':
             bp_var = "not required"
 
@@ -20532,21 +21873,9 @@ html.emr-assist-dark-page body > :not(#emr-assist-overlay) [style*="overflow: au
 
     def insert_hair_info(self):
         """Insert hair loss information template in Sexual Health tab."""
-        hair_location = grabbed_vars.get('hair_loss_location', '').strip()
-        hair_sxx = grabbed_vars.get('hair_loss_additional_sxx', '').strip()
-
-        # Also check the text fields directly in case they were manually edited
-        if not hair_location:
-            try:
-                hair_location = self.sexual_health_hair_location_text.GetValue().strip()
-            except Exception:
-                pass
-
-        if not hair_sxx:
-            try:
-                hair_sxx = self.sexual_health_hair_sxx_text.GetValue().strip()
-            except Exception:
-                pass
+        context = _build_template_context("Sexual Health")
+        hair_location = context.get('hair_loss_location', '').strip()
+        hair_sxx = context.get('hair_loss_additional_sxx', '').strip()
 
         if not hair_location and not hair_sxx:
             wx.MessageBox('No hair loss information captured. Use Grab or enter values manually.', 'Nothing to Insert', wx.ICON_WARNING)
@@ -20579,9 +21908,10 @@ html.emr-assist-dark-page body > :not(#emr-assist-overlay) [style*="overflow: au
 
     def insert_photoaging_note(self):
         """Insert a photoaging note based on captured variables using external template if available."""
-        med = self.photoaging_med_text.GetValue().strip()
-        goals = self.photoaging_goals_text.GetValue().strip()
-        retinoid_history = self.photoaging_retinoid_text.GetValue().strip()
+        context = _build_template_context("Photoaging")
+        med = context.get("medication", "").strip()
+        goals = context.get("photoaging_goals", "").strip()
+        retinoid_history = context.get("retinoid_history", "").strip()
 
         # Collect photoaging exam findings
         photoaging_exam_findings = []
@@ -22220,6 +23550,7 @@ $notifier.Show($toast)
                         continue
                 if not target and wins:
                     target = wins[0]
+
                 if target:
                     try:
                         if target.isMinimized:

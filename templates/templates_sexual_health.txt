@@ -58,5 +58,5 @@ Prescription written, follow-up per routine.
 
 [SH Hair Loss blurb]
 
-He reports hair loss described as 'hair_loss_location'.
-Other scalp symptoms: 'hair_loss_additional__sxx'
+He reports hair loss described as '{hair_loss_location}'.
+Other scalp symptoms: '{hair_loss_additional_sxx}'

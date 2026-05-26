@@ -1,0 +1,100 @@
+{
+  "sexual_health": {
+    "blood_pressure": {
+      "playwright": {
+        "ranked_css_list": [
+          "div.css-1hj5o6h.r-105ug2t:nth-of-type(2) > div.css-1hj5o6h > div:nth-of-type(8) > div.flex.flex-row > div.flex-1.w-auto:nth-of-type(2) > div.css-1hj5o6h.r-1panhkp:nth-of-type(1)",
+          "div.css-1hj5o6h.r-105ug2t:nth-of-type(2) > div.css-1hj5o6h > div:nth-of-type(7) > div.flex.flex-row > div.flex-1.w-auto:nth-of-type(2) > div.css-1hj5o6h.r-1panhkp:nth-of-type(1)"
+        ],
+        "css_list": [
+          "div.css-1hj5o6h.r-105ug2t:nth-of-type(2) > div.css-1hj5o6h > div:nth-of-type(8) > div.flex.flex-row > div.flex-1.w-auto:nth-of-type(2) > div.css-1hj5o6h.r-1panhkp:nth-of-type(1)",
+          "div.css-1hj5o6h.r-105ug2t:nth-of-type(2) > div.css-1hj5o6h > div:nth-of-type(7) > div.flex.flex-row > div.flex-1.w-auto:nth-of-type(2) > div.css-1hj5o6h.r-1panhkp:nth-of-type(1)"
+        ],
+        "css": "div.css-1hj5o6h.r-105ug2t:nth-of-type(2) > div.css-1hj5o6h > div:nth-of-type(8) > div.flex.flex-row > div.flex-1.w-auto:nth-of-type(2) > div.css-1hj5o6h.r-1panhkp:nth-of-type(1)"
+      }
+    }
+  },
+  "hair_loss": {
+    "symptoms": {
+      "playwright": {
+        "ranked_css_list": [
+          "div.bg-white.py-6:nth-of-type(5) > div.mt-4.rounded-lg:nth-of-type(2) > div.css-1hj5o6h.r-105ug2t:nth-of-type(2) > div.css-1hj5o6h > div:nth-of-type(11) > div.flex.flex-row",
+          "div.bg-white.py-6:nth-of-type(5) > div.mt-4.rounded-lg:nth-of-type(2) > div.css-1hj5o6h.r-105ug2t:nth-of-type(2) > div.css-1hj5o6h > div:nth-of-type(12) > div.flex.flex-row",
+          "div.bg-white.py-6:nth-of-type(5) > div.mt-4.rounded-lg:nth-of-type(2) > div.css-1hj5o6h.r-105ug2t:nth-of-type(2) > div.css-1hj5o6h > div:nth-of-type(9) > div.flex.flex-row",
+          "div.css-1hj5o6h > div:nth-of-type(10) > div.flex.flex-row > div.flex-1.w-auto:nth-of-type(2) > div.css-1hj5o6h.r-1panhkp:nth-of-type(1) > div.css-1rynq56.r-cqee49:nth-of-type(1)",
+          "div.mt-4.rounded-lg:nth-of-type(2) > div.css-1hj5o6h.r-105ug2t:nth-of-type(2) > div.css-1hj5o6h > div:nth-of-type(11) > div.flex.flex-row > div.flex-1.w-auto:nth-of-type(2)"
+        ],
+        "css_list": [
+          "div.bg-white.py-6:nth-of-type(5) > div.mt-4.rounded-lg:nth-of-type(2) > div.css-1hj5o6h.r-105ug2t:nth-of-type(2) > div.css-1hj5o6h > div:nth-of-type(11) > div.flex.flex-row",
+          "div.bg-white.py-6:nth-of-type(5) > div.mt-4.rounded-lg:nth-of-type(2) > div.css-1hj5o6h.r-105ug2t:nth-of-type(2) > div.css-1hj5o6h > div:nth-of-type(12) > div.flex.flex-row",
+          "div.bg-white.py-6:nth-of-type(5) > div.mt-4.rounded-lg:nth-of-type(2) > div.css-1hj5o6h.r-105ug2t:nth-of-type(2) > div.css-1hj5o6h > div:nth-of-type(9) > div.flex.flex-row",
+          "div.css-1hj5o6h > div:nth-of-type(10) > div.flex.flex-row > div.flex-1.w-auto:nth-of-type(2) > div.css-1hj5o6h.r-1panhkp:nth-of-type(1) > div.css-1rynq56.r-cqee49:nth-of-type(1)",
+          "div.mt-4.rounded-lg:nth-of-type(2) > div.css-1hj5o6h.r-105ug2t:nth-of-type(2) > div.css-1hj5o6h > div:nth-of-type(11) > div.flex.flex-row > div.flex-1.w-auto:nth-of-type(2)"
+        ],
+        "css": "div.bg-white.py-6:nth-of-type(5) > div.mt-4.rounded-lg:nth-of-type(2) > div.css-1hj5o6h.r-105ug2t:nth-of-type(2) > div.css-1hj5o6h > div:nth-of-type(11) > div.flex.flex-row"
+      }
+    }
+  },
+  "birth_control": {
+    "lmp": {
+      "playwright": {
+        "ranked_css_list": [
+          "div.css-1hj5o6h.r-105ug2t:nth-of-type(2) > div.css-1hj5o6h > div:nth-of-type(7) > div.flex.flex-row:nth-of-type(1) > div.flex-1.w-auto:nth-of-type(2) > div.css-1hj5o6h.r-1panhkp"
+        ],
+        "css_list": [
+          "div.css-1hj5o6h.r-105ug2t:nth-of-type(2) > div.css-1hj5o6h > div:nth-of-type(7) > div.flex.flex-row:nth-of-type(1) > div.flex-1.w-auto:nth-of-type(2) > div.css-1hj5o6h.r-1panhkp"
+        ],
+        "css": "div.css-1hj5o6h.r-105ug2t:nth-of-type(2) > div.css-1hj5o6h > div:nth-of-type(7) > div.flex.flex-row:nth-of-type(1) > div.flex-1.w-auto:nth-of-type(2) > div.css-1hj5o6h.r-1panhkp"
+      }
+    },
+    "systolic_bp": {
+      "playwright": {
+        "ranked_css_list": [
+          "div.mt-4.rounded-lg:nth-of-type(2) > div.css-1hj5o6h.r-105ug2t:nth-of-type(2) > div.css-1hj5o6h > div:nth-of-type(24) > div.flex.flex-row:nth-of-type(1) > div.flex-1.w-auto:nth-of-type(2)",
+          "[data-testid=\"systolic-bp\"]",
+          "[data-testid=\"systolic\"]"
+        ],
+        "css_list": [
+          "div.mt-4.rounded-lg:nth-of-type(2) > div.css-1hj5o6h.r-105ug2t:nth-of-type(2) > div.css-1hj5o6h > div:nth-of-type(24) > div.flex.flex-row:nth-of-type(1) > div.flex-1.w-auto:nth-of-type(2)",
+          "[data-testid=\"systolic-bp\"]",
+          "[data-testid=\"systolic\"]"
+        ],
+        "css": "div.mt-4.rounded-lg:nth-of-type(2) > div.css-1hj5o6h.r-105ug2t:nth-of-type(2) > div.css-1hj5o6h > div:nth-of-type(24) > div.flex.flex-row:nth-of-type(1) > div.flex-1.w-auto:nth-of-type(2)"
+      }
+    },
+    "diastolic_bp": {
+      "playwright": {
+        "ranked_css_list": [
+          "div.css-1hj5o6h.r-105ug2t:nth-of-type(2) > div.css-1hj5o6h > div:nth-of-type(25) > div.flex.flex-row > div.flex-1.w-auto:nth-of-type(2) > div.css-1hj5o6h.r-1panhkp",
+          "[data-testid=\"diastolic-bp\"]",
+          "[data-testid=\"diastolic\"]"
+        ],
+        "css_list": [
+          "div.css-1hj5o6h.r-105ug2t:nth-of-type(2) > div.css-1hj5o6h > div:nth-of-type(25) > div.flex.flex-row > div.flex-1.w-auto:nth-of-type(2) > div.css-1hj5o6h.r-1panhkp",
+          "[data-testid=\"diastolic-bp\"]",
+          "[data-testid=\"diastolic\"]"
+        ],
+        "css": "div.css-1hj5o6h.r-105ug2t:nth-of-type(2) > div.css-1hj5o6h > div:nth-of-type(25) > div.flex.flex-row > div.flex-1.w-auto:nth-of-type(2) > div.css-1hj5o6h.r-1panhkp"
+      }
+    },
+    "blood_pressure": {
+      "playwright": {
+        "ranked_css_list": [
+          "div.css-1hj5o6h.r-105ug2t:nth-of-type(2) > div.css-1hj5o6h > div:nth-of-type(17) > div.flex.flex-row > div.flex-1.w-auto:nth-of-type(2) > div.css-1hj5o6h.r-1panhkp",
+          "[data-testid=\"blood-pressure\"]",
+          "[data-testid=\"bloodPressure\"]",
+          "[data-testid=\"bp\"]",
+          "[data-testid=\"blood-pressure-reading\"]"
+        ],
+        "css_list": [
+          "div.css-1hj5o6h.r-105ug2t:nth-of-type(2) > div.css-1hj5o6h > div:nth-of-type(17) > div.flex.flex-row > div.flex-1.w-auto:nth-of-type(2) > div.css-1hj5o6h.r-1panhkp",
+          "[data-testid=\"blood-pressure\"]",
+          "[data-testid=\"bloodPressure\"]",
+          "[data-testid=\"bp\"]",
+          "[data-testid=\"blood-pressure-reading\"]"
+        ],
+        "css": "div.css-1hj5o6h.r-105ug2t:nth-of-type(2) > div.css-1hj5o6h > div:nth-of-type(17) > div.flex.flex-row > div.flex-1.w-auto:nth-of-type(2) > div.css-1hj5o6h.r-1panhkp"
+      }
+    }
+  }
+}
